@@ -15,6 +15,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mari Ann Rebane", "jobTitle": "Painter and printmaker", "description": "Mari Ann Rebane is an Estonian painter and printmaker. Dreamlike oil paintings and drypoint prints: mystical landscapes and scenes channelled from within.", "nationality": "Estonian", "url": "https://www.mariannrebane.com", "knowsLanguage": ["et", "en"], "sameAs": ["https://www.instagram.com/mariannrebane.art", "https://www.tiktok.com/@mariannrebane.art"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..600,100&family=Quicksand:wght@400;600&family=Mrs+Saint+Delafield&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js-loading");setTimeout(function(){document.documentElement.classList.remove("js-loading")},6000);</script>
 <style>
 :root{
   --bg1:#f8edff; --bg2:#ffeef7; --ink:#3a2358; --muted:#7a638f; --accent:#b8449a; --gold:#ffc94d; --line:#dcc4ee;
@@ -462,6 +463,12 @@ body.lbopen{overflow:hidden}
 .rc:empty{display:none}
 .backlink{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 1rem;font-size:.95rem;font-weight:600;text-decoration:none;color:inherit;padding:.35rem .2rem}
 .backlink:hover{color:var(--accent)}
+html.js-loading body{opacity:0}
+body{transition:opacity .35s ease}
+html.js-loading::after{content:"✦";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2rem;color:var(--accent);animation:ldpulse 1.4s ease-in-out infinite;z-index:9999}
+@keyframes ldpulse{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.8)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+.signup,footer{transition:opacity .17s ease}
+main.out ~ .signup,main.out ~ footer{opacity:0}
 </style>
 </head>
 <body>
@@ -835,6 +842,7 @@ var T = {
     location.hash = t || "home";
   });
   applyLang();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.remove("js-loading"); }); });
 })();
 
 (function () {
