@@ -460,6 +460,8 @@ body.lbopen{overflow:hidden}
 #feat-grid .work{text-align:center}
 .rc{display:flex;justify-content:center;margin-top:.8rem;min-height:0}
 .rc:empty{display:none}
+.backlink{display:inline-flex;align-items:center;gap:.35rem;margin:0 0 1rem;font-size:.95rem;font-weight:600;text-decoration:none;color:inherit;padding:.35rem .2rem}
+.backlink:hover{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -505,7 +507,7 @@ body.lbopen{overflow:hidden}
     </section>
   </div>
   <div class="view" id="v-painting">
-    <section><div class="detail">
+    <section><a class="backlink" id="d-back" href="#paintings"><span aria-hidden="true">←</span> <span data-i="back"></span></a><div class="detail">
       <div><div class="thumb" id="d-main"></div><div class="thumbs" id="d-thumbs"></div></div>
       <div>
         <h2 id="d-title"></h2>
@@ -648,7 +650,7 @@ var EXH = {
   member: ["2026 The Young Contemporary Art Association (ENKKL)"]
 };
 var T = {
-  en: { signup_done:"Thank you! Please check your inbox to confirm your subscription.", signup_try:"Sorry, that didn't work from here. Your email app will open so you can send your request instead.", signup_cap:"Please tick the box to show you are not a robot.", nav_statement:"Artist statement", nav_works:"Works", nav_exh:"Exhibitions", nav_contact:"Contact", nav_shop:"Shop", menu:"Menu", close:"Close", signup_h:"Be the first to see new paintings", signup_p:"Join the list for new painting drops and exhibition news.", signup_btn:"Notify me", signup_fine:"No spam. Just new work.", signup_ok:"Almost there! Your email app should open. Press send to join the list.", signup_ph:"Your email", moon_label:"New paintings",
+  en: { back:"Back", signup_done:"Thank you! Please check your inbox to confirm your subscription.", signup_try:"Sorry, that didn't work from here. Your email app will open so you can send your request instead.", signup_cap:"Please tick the box to show you are not a robot.", nav_statement:"Artist statement", nav_works:"Works", nav_exh:"Exhibitions", nav_contact:"Contact", nav_shop:"Shop", menu:"Menu", close:"Close", signup_h:"Be the first to see new paintings", signup_p:"Join the list for new painting drops and exhibition news.", signup_btn:"Notify me", signup_fine:"No spam. Just new work.", signup_ok:"Almost there! Your email app should open. Press send to join the list.", signup_ph:"Your email", moon_label:"New paintings",
     hero_h:"An artist whose work breathes magic", hero_p:"Dreamlike visions, painted and printed: landscapes and mystic scenes channelled from within. Intuition that is woven into colours.",
     enter:"Step inside", feat:"Selected paintings", all:"All works", more:"More works", st_h:"Meet the artist",
     paintings:"Paintings", prints:"Prints", sketchbook:"Sketchbook", misc:"Misc", empty:"New work is on its way to this page.",
@@ -656,7 +658,7 @@ var T = {
     solo:"Solo exhibitions", group:"Group exhibitions", projects:"Projects", member:"Memberships",
     st1:"I’m Mari Ann Rebane, an artist who follows the voice of her heart. Even as a little girl I was always scribbling and drawing, and as I grew up, art became an important part of my life. I draw inspiration mainly from nature and my inner world. I also graduated with a bachelor’s degree in biology, which, funnily enough, gave me the final push to return to the art world completely.",
     st2:"My work combines dreamlike visions with the stillness of nature, creating spaces where light, moments of breath and intuition weave together with organic forms. My paintings are based on channelled, symbolist landscapes that I see in a meditative state. With my paintings and prints I try to offer viewers a way to step out of time. Having studied biology, I’m very interested in experimenting with upcycling in printmaking. Printmaking enchants me with its many layers and nuances; delving into it feels like travelling through different worlds. My very first encounter with printmaking left a deep mark on my path, and I could never fully step back from it. Over time my inner knowing has become clearer and my passion for printmaking has settled in. The printing process, which many find a little tedious, is deeply magical to me, and I hope that magic carries over into my work." },
-  et: { signup_done:"Aitäh! Vaata oma postkasti ja kinnita tellimus.", signup_try:"Vabandust, siit ei õnnestunud saata. Avan sinu meilirakenduse, et saaksid soovi selle kaudu saata.", signup_cap:"Palun märgi ruut, et näidata, et sa pole robot.", nav_statement:"Kunstnikupositsioon", nav_works:"Teosed", nav_exh:"Näitused", nav_contact:"Kontakt", nav_shop:"Pood", menu:"Menüü", close:"Sulge", signup_h:"Saa esimesena teada uuest loomingust!", signup_p:"Liitu listiga uute maalide ja näituste uudiste jaoks.", signup_btn:"Teavita mind", signup_fine:"Ei mingit spämmi. Ainult uus looming.", signup_ok:"Peaaegu valmis! Sinu meiliprogramm peaks avanema. Vajuta saada, et listiga liituda.", signup_ph:"Sinu e-post", moon_label:"Uued maalid",
+  et: { back:"Tagasi", signup_done:"Aitäh! Vaata oma postkasti ja kinnita tellimus.", signup_try:"Vabandust, siit ei õnnestunud saata. Avan sinu meilirakenduse, et saaksid soovi selle kaudu saata.", signup_cap:"Palun märgi ruut, et näidata, et sa pole robot.", nav_statement:"Kunstnikupositsioon", nav_works:"Teosed", nav_exh:"Näitused", nav_contact:"Kontakt", nav_shop:"Pood", menu:"Menüü", close:"Sulge", signup_h:"Saa esimesena teada uuest loomingust!", signup_p:"Liitu listiga uute maalide ja näituste uudiste jaoks.", signup_btn:"Teavita mind", signup_fine:"Ei mingit spämmi. Ainult uus looming.", signup_ok:"Peaaegu valmis! Sinu meiliprogramm peaks avanema. Vajuta saada, et listiga liituda.", signup_ph:"Sinu e-post", moon_label:"Uued maalid",
     hero_h:"Kunstnik, kelle loomingust õhkub maagiat", hero_p:"Maalid ja trükiteosed, mida iseloomustavad unenäolised visuaalid, kanaldatud müstilised maastikud ja stseenid. Intuitsioon, mis on kootud värvide keelde.",
     enter:"Uuri lähemalt", feat:"Valitud maalid", all:"Kõik teosed", more:"Veel teoseid", st_h:"Kohtumine kunstnikuga",
     paintings:"Maalid", prints:"Trükk", sketchbook:"Visandiraamat", misc:"Varia", empty:"Siia lisandub peagi uusi töid.",
@@ -695,6 +697,8 @@ var T = {
   }
   function fill(id, list) { var g = $(id); g.innerHTML = ""; list.forEach(function (it) { g.appendChild(card(it)); }); }
 
+  var restoreY = null, backInfo = null;
+  function isItem(h) { return ITEMS.some(function (p) { return p.id === h; }); }
   function route() {
     var h = location.hash.replace("#", "");
     var idx = ITEMS.findIndex(function (p) { return p.id === h; });
@@ -754,7 +758,10 @@ var T = {
     var md = DESC[LANG];
     if (idx >= 0) { var pp = ITEMS[idx], nn = L(pp, "note"); md = L(pp, "title") + " – " + [L(pp, "medium"), pp.size, pp.year].filter(Boolean).join(", ") + ". " + (nn ? nn.split(/\n/)[0].slice(0, 110).replace(/\s+\S*$/, "") + "…" : ""); }
     setMeta(md, title);
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (restoreY !== null && page !== "painting") {
+      var yy = restoreY; restoreY = null;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { window.scrollTo({ top: yy, left: 0, behavior: "instant" }); }); });
+    } else { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }
   }
   function applyLang() {
     document.documentElement.lang = LANG;
@@ -815,7 +822,18 @@ var T = {
     var m = document.querySelector("main"); m.classList.add("out");
     setTimeout(function () { route(); requestAnimationFrame(function () { m.classList.remove("out"); }); }, 170);
   }
-  window.addEventListener("hashchange", function () { setMenu(false); go(); });
+  window.addEventListener("hashchange", function (ev) {
+    var oldH = (ev.oldURL || "").split("#")[1] || "", newH = location.hash.replace("#", "");
+    if (isItem(newH) && !isItem(oldH)) backInfo = { hash: oldH, y: window.scrollY || window.pageYOffset || 0 };
+    else if (!isItem(newH) && isItem(oldH) && backInfo && backInfo.hash === newH) restoreY = backInfo.y;
+    setMenu(false); go();
+  });
+  $("d-back").addEventListener("click", function (e) {
+    e.preventDefault();
+    var t = backInfo ? backInfo.hash : "paintings";
+    if (location.hash.replace("#", "") === t) return;
+    location.hash = t || "home";
+  });
   applyLang();
 })();
 
