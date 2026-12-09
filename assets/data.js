@@ -495,8 +495,8 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle maali kohta",
   "ask_en": "Ask about this painting",
-  "note": "Kuldne hetk, igaveseks jäädvustatud vaikuse võlusse~",
-  "note_en": "A golden moment, forever captured in the magic of silence~",
+  "note": "Kuldne hetk, igaveseks jäädvustatud vaikuse võlusse",
+  "note_en": "A golden moment, forever captured in the magic of silence",
   "cls": "t1",
   "imgs": [
    "arkamine-1",

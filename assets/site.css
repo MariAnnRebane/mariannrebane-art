@@ -541,6 +541,8 @@ main.out ~ .signup,main.out ~ footer{opacity:0}
 .hero{min-height:max(560px,min(calc(min(52vw,660px) * 1.25),100svh));padding-top:6.5rem;padding-bottom:7rem}
 }
 
+.soldtag{display:table!important;margin:.45rem auto 0!important;white-space:nowrap}
+.hero .m1{top:122%!important}.hero .m2{top:138%!important}.hero .m3{top:128%!important}.hero .m4{top:144%!important}.hero .m5{top:124%!important}.hero .m6{top:140%!important}
 .detail > *{min-width:0}
 .thumbs{display:flex!important;flex-wrap:wrap!important;gap:.5rem!important}
 .cap{font-size:.92rem;color:var(--muted);margin:.6rem 0 0;font-style:italic}
@@ -557,4 +559,4 @@ main.out ~ .signup,main.out ~ footer{opacity:0}
 }}
 /* home heading: sit higher, tighter lines */
 .hero h1{line-height:.98!important}
-.hero h1 .shine{line-height:.75!important;display:inline-block;margin-top:-.05em!important}
+.hero h1 .shine{line-height:1.05!important;display:inline-block;padding:.04em .2em .34em!important;margin:0 -.1em -.34em!important}
