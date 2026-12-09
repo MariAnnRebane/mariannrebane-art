@@ -91,10 +91,10 @@ css+='''
 .work:hover .thumb.has-ghost{overflow:visible!important}
 .work .thumb img:not(.ghost){border:0!important}
 .work:hover .thumb.paper{background:transparent!important;border-color:transparent!important}
-.work .thumb.paper img:not(.ghost){transition:opacity .55s ease!important}
+.work .thumb.paper img:not(.ghost){transition:opacity 1.1s ease!important}
 .work:hover .thumb.paper img:not(.ghost){opacity:0}
 .work:hover .thumb img:not(.ghost){width:100%!important;height:100%!important;border-radius:0!important}
-.work .thumb img.ghost{display:block;position:absolute;left:50%;top:50%;width:calc(var(--gw,1)*100%)!important;height:calc(var(--gh,1)*100%)!important;transform:translate(-50%,-50%);object-fit:fill!important;border:0!important;border-radius:.45rem!important;opacity:0;pointer-events:none;z-index:6;box-shadow:0 0 0 2px var(--line),0 12px 32px rgba(40,10,70,.28);transition:opacity .55s ease!important}
+.work .thumb img.ghost{display:block;position:absolute;left:50%;top:50%;width:calc(var(--gw,1)*100%)!important;height:calc(var(--gh,1)*100%)!important;transform:translate(-50%,-50%);object-fit:fill!important;border:0!important;border-radius:.45rem!important;opacity:0;pointer-events:none;z-index:6;box-shadow:0 0 0 2px var(--line),0 12px 32px rgba(40,10,70,.28);transition:opacity 1.1s ease!important}
 .work:hover .thumb img.ghost{opacity:1}
 }
 
