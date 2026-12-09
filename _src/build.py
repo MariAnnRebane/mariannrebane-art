@@ -34,6 +34,16 @@ app=sub1('  function $(id) { return document.getElementById(id); }','''  functio
 app=sub1('var t = el("div", "thumb " + it.cls); picture(t, it, 0); realShape(t, it);','var t = el("div", "thumb " + it.cls); picture(t, it, 0); if (it.cat !== "paintings") t.classList.add("paper"); realShape(t, it);',app)
 app=sub1('var P = window.PAGE || { page: "home", lang: "en", base: "" }, LANG = P.lang,','var P = window.PAGE || { page: "home", lang: "en", base: "" }, LANG = P.lang,',app)
 app=sub1('BASE = P.base || "";','BASE = P.base || "";\n  ITEMS.forEach(function (i) { if (i.textimg && i.textimg[LANG]) i.imgs = i.imgs.concat(i.textimg[LANG]); });',app)
+app=sub1('if (tgt) { REDIR = true; location.replace(tgt); } } })();','''if (tgt) { REDIR = true; location.replace(tgt); } } })();
+  // First visit: Estonians (browser language or Estonian time zone) get the Estonian site, everyone else English
+  (function () {
+    if (REDIR || P.lang !== "en") return;
+    var pref = null; try { pref = localStorage.getItem("lang"); } catch (_) {}
+    if (pref) return;
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
+    var ls = ((navigator.languages && navigator.languages.length) ? navigator.languages.join(",") : (navigator.language || "")).toLowerCase();
+    if (tz === "Europe/Tallinn" || /(^|,)et(-|,|$)/.test(ls)) { REDIR = true; location.replace((P.page === "work" ? hrefI(P.id, "et") : hrefP(P.page, "et")) + location.hash); }
+  })();''',app)
 app=sub1('function picture(box, it, n) {','function picture(box, it, n, big) {',app)
 app=sub1('im.src = it.imgs[n]; im.alt = L(it, "title")','im.src = imgU(it.imgs[n], big); if (!big) im.loading = "lazy"; im.alt = L(it, "title")',app)
 app=sub1('picture(m, p, n);','picture(m, p, n, true);',app)
@@ -57,7 +67,7 @@ app=sub1('["size", p.size], ["price"','["size", L(p, "size")], ["edition", L(p, 
 app=sub1('[L(pp, "medium"), pp.size, pp.year]','[L(pp, "medium"), L(pp, "size"), pp.year]',app)
 app=sub1('size:"Size",','size:"Size", edition:"Edition",',app)
 app=sub1('size:"Mõõdud",','size:"Mõõdud", edition:"Tiraaž",',app)
-app=sub1('$("lang").onclick = function () { LANG = LANG === "en" ? "et" : "en"; applyLang(); };','$("lang").onclick = function () { var o = LANG === "en" ? "et" : "en"; location.href = P.page === "work" ? hrefI(P.id, o) : hrefP(P.page, o); };',app)
+app=sub1('$("lang").onclick = function () { LANG = LANG === "en" ? "et" : "en"; applyLang(); };','$("lang").onclick = function () { var o = LANG === "en" ? "et" : "en"; try { localStorage.setItem("lang", o); } catch (_) {} location.href = P.page === "work" ? hrefI(P.id, o) : hrefP(P.page, o); };',app)
 g0=app.index('\n  function go() {\n    var m = document.querySelector("main")')+1; g1=app.index('  applyLang();\n  requestAnimationFrame')
 app=app[:g0]+'''  $("d-back").addEventListener("click", function (e) {
     try { var r = document.referrer; if (r && r.indexOf(location.origin) === 0 && history.length > 1 && !/\\/work\\//.test(r)) { e.preventDefault(); history.back(); } } catch (_) {}

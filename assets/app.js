@@ -38,6 +38,15 @@ var T = {
   function imgU(f, big) { return BASE + "assets/img/" + f + (big ? "" : "-s") + ".jpg"; }
   var REDIR = false;
   (function () { var hs = location.hash.replace("#", "").split("?")[0]; if (P.page === "home" && hs && hs !== "subscribed" && hs !== "subscribe-error") { var tgt = ITEMS.some(function (p) { return p.id === hs; }) ? hrefI(hs) : (PAGES.indexOf(hs) > 0 ? hrefP(hs) : null); if (tgt) { REDIR = true; location.replace(tgt); } } })();
+  // First visit: Estonians (browser language or Estonian time zone) get the Estonian site, everyone else English
+  (function () {
+    if (REDIR || P.lang !== "en") return;
+    var pref = null; try { pref = localStorage.getItem("lang"); } catch (_) {}
+    if (pref) return;
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
+    var ls = ((navigator.languages && navigator.languages.length) ? navigator.languages.join(",") : (navigator.language || "")).toLowerCase();
+    if (tz === "Europe/Tallinn" || /(^|,)et(-|,|$)/.test(ls)) { REDIR = true; location.replace((P.page === "work" ? hrefI(P.id, "et") : hrefP(P.page, "et")) + location.hash); }
+  })();
 
   var DESC = { en: "Mari Ann Rebane is an Estonian painter and printmaker. Dreamlike oil paintings and drypoint prints: mystical landscapes and scenes channelled from within.", et: "Mari Ann Rebane on eesti maali- ja trükikunstnik. Tema teoseid iseloomustavad unenäolised visuaalid, kanaldatud müstilised maastikud ja stseenid." };
   function setMeta(d, t) {
@@ -245,7 +254,7 @@ var T = {
       })
       .catch(function (err) { clearTimeout(timer); kitFail("net: " + (err && err.name ? err.name : "error")); });
   });
-  $("lang").onclick = function () { var o = LANG === "en" ? "et" : "en"; location.href = P.page === "work" ? hrefI(P.id, o) : hrefP(P.page, o); };
+  $("lang").onclick = function () { var o = LANG === "en" ? "et" : "en"; try { localStorage.setItem("lang", o); } catch (_) {} location.href = P.page === "work" ? hrefI(P.id, o) : hrefP(P.page, o); };
   $("d-back").addEventListener("click", function (e) {
     try { var r = document.referrer; if (r && r.indexOf(location.origin) === 0 && history.length > 1 && !/\/work\//.test(r)) { e.preventDefault(); history.back(); } } catch (_) {}
   });
