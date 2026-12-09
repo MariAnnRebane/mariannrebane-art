@@ -452,8 +452,10 @@ var ITEMS = [
  {
   "id": "source-of-creation",
   "cat": "paintings",
-  "title": "Loomevae läte",
+  "title": "Loomeväe läte",
   "title_en": "The Source of Creation",
+  "size": "80 × 80 cm",
+  "size_en": "80 × 80 cm",
   "year": "2023",
   "avail": false,
   "ask": "Küsi selle maali kohta",
@@ -465,6 +467,8 @@ var ITEMS = [
    "source-of-creation-1",
    "x-ex-source"
   ],
+  "medium": "Õli lõuendil",
+  "medium_en": "Oil on canvas",
   "textimg": {
    "et": [
     "source-of-creation-txt-et-1"
@@ -487,17 +491,20 @@ var ITEMS = [
   "title_en": "Awakening",
   "size": "30 × 60 cm",
   "size_en": "30 × 60 cm",
+  "year": "2024",
   "avail": false,
   "ask": "Küsi selle maali kohta",
   "ask_en": "Ask about this painting",
+  "note": "Kuldne hetk, igaveseks jäädvustatud vaikuse võlusse~",
+  "note_en": "A golden moment, forever captured in the magic of silence~",
   "cls": "t1",
   "imgs": [
    "arkamine-1",
    "x-ex-arkamine",
    "x-easel-arkamine"
   ],
-  "medium": "Õli lõuendil",
-  "medium_en": "Oil on canvas",
+  "medium": "Akrüül, õlivärv, õlipastell lõuendil",
+  "medium_en": "Acrylic, oil paint and oil pastel on canvas",
   "status": "sold",
   "caps": {
    "x-ex-arkamine": {
