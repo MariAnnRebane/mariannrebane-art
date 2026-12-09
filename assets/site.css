@@ -530,14 +530,14 @@ main.out ~ .signup,main.out ~ footer{opacity:0}
 .signup .consent{flex:0 0 100%;width:100%;max-width:none;order:5}
 .signup .consent span{max-width:30rem}
 /* Desktop hover: the arch fades into the painting's real shape and relative size */
-@media (hover:hover) and (pointer:fine){
+@media (any-hover:hover) and (any-pointer:fine){
 .work .thumb{position:relative;transition:transform .3s,border-color .5s ease,background-color .5s ease}
 .work .thumb img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;border:2px solid transparent;border-radius:0;transition:width .55s cubic-bezier(.2,.7,.2,1),height .55s cubic-bezier(.2,.7,.2,1),border-radius .5s ease,border-color .5s ease}
 .work:hover .thumb{border-color:transparent;background:transparent}
 .work:hover .thumb img{width:calc(var(--fw,1)*100%);height:calc(var(--fh,1)*100%);border-radius:.45rem;border-color:var(--line)}
 }
 /* Laptop/desktop (mouse): bring the home heading up a little. iPad (touch) keeps its layout */
-@media (hover:hover) and (pointer:fine) and (min-width:900px){
+@media (any-hover:hover) and (any-pointer:fine) and (min-width:900px){
 .hero{min-height:max(560px,min(calc(min(52vw,660px) * 1.25),100svh));padding-top:6.5rem;padding-bottom:7rem}
 }
 
@@ -545,10 +545,13 @@ main.out ~ .signup,main.out ~ footer{opacity:0}
 .work:hover .thumb.paper{background:transparent!important;border-color:transparent!important}
 .view > section:first-child{padding-top:.4rem!important}
 .work .thumb.paper img{object-fit:contain!important;background:#f4f1ec}
+@media (min-width:761px){
+.hero{align-items:flex-start!important;min-height:min(100svh,820px)!important;padding-top:calc(6rem + clamp(1.5rem,6svh,4rem))!important;padding-bottom:3.5rem!important}
 .hero .copy{max-width:min(40rem,calc(52vw - 2rem))!important}
-.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)!important}
-.hero h1 .shine{font-size:1.7em!important}
+.hero h1{font-size:clamp(2.2rem,min(5.4vw,10svh),4.6rem)!important;margin-bottom:.8rem!important}
+.hero h1 .shine{font-size:1.6em!important}
+.hero .copy p{font-size:clamp(1rem,2.7svh,1.2rem)!important}
+}}
 /* home heading: sit higher, tighter lines */
 .hero h1{line-height:.98!important}
 .hero h1 .shine{line-height:.75!important;display:inline-block;margin-top:-.05em!important}
-@media (hover:hover) and (pointer:fine) and (min-width:900px){.hero{align-items:flex-start!important;padding-top:8.5rem!important;padding-bottom:6rem!important}}

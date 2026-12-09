@@ -16,6 +16,7 @@ sp0=t.index('<script>\n// Sparkle')+len('<script>\n'); sparkle=t[sp0:t.index('</
 ap0=t.index('<script>\n// ---- EDIT HERE')+len('<script>\n'); app=t[ap0:t.index('</script>',ap0)]
 
 # ---------- CSS ----------
+css=css.replace('(hover:hover) and (pointer:fine)','(any-hover:hover) and (any-pointer:fine)')
 css=css.replace('@@2@@','fox.png')
 for n,f in ((3,'quicksand'),(4,'imfell'),(5,'emily-austin')): css=css.replace('@@%d@@'%n,'fonts/%s.woff'%f)
 assert '@@' not in css, re.findall(r'.{30}@@\d+@@',css)
@@ -47,6 +48,7 @@ app=sub1('if (tgt) { REDIR = true; location.replace(tgt); } } })();','''if (tgt)
 app=sub1('function picture(box, it, n) {','function picture(box, it, n, big) {',app)
 app=sub1('im.src = it.imgs[n]; im.alt = L(it, "title")','im.src = imgU(it.imgs[n], big); if (!big) im.loading = "lazy"; im.alt = L(it, "title")',app)
 app=sub1('picture(m, p, n);','picture(m, p, n, true);',app)
+app=sub1('picture(m, p, n, true);','picture(m, p, n, true);\n        var cp = $("d-cap"); if (!cp) { cp = el("p", "cap"); cp.id = "d-cap"; $("d-thumbs").parentNode.appendChild(cp); }\n        var cc = p.caps && p.caps[p.imgs[n]]; cp.textContent = cc ? (cc[LANG] || "") : ""; cp.hidden = !cc;',app)
 app=sub1('im.src = p.imgs[n]; im.alt = "";','im.src = imgU(p.imgs[n]); im.alt = "";',app)
 app=sub1('a.href = "#" + it.id;','a.href = hrefI(it.id);',app)
 app=sub1('var meta = [L(it, "medium"), it.size && it.size.replace(/ /g, "\\u00a0"), L(it, "price")]','var meta = [L(it, "mshort") || L(it, "medium"), L(it, "size") && L(it, "size").replace(/ /g, "\\u00a0"), L(it, "price")]',app)
@@ -85,13 +87,16 @@ css+='''
 .work:hover .thumb.paper{background:transparent!important;border-color:transparent!important}
 .view > section:first-child{padding-top:.4rem!important}
 .work .thumb.paper img{object-fit:contain!important;background:#f4f1ec}
+@media (min-width:761px){
+.hero{align-items:flex-start!important;min-height:min(100svh,820px)!important;padding-top:calc(6rem + clamp(1.5rem,6svh,4rem))!important;padding-bottom:3.5rem!important}
 .hero .copy{max-width:min(40rem,calc(52vw - 2rem))!important}
-.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)!important}
-.hero h1 .shine{font-size:1.7em!important}
+.hero h1{font-size:clamp(2.2rem,min(5.4vw,10svh),4.6rem)!important;margin-bottom:.8rem!important}
+.hero h1 .shine{font-size:1.6em!important}
+.hero .copy p{font-size:clamp(1rem,2.7svh,1.2rem)!important}
+}}
 /* home heading: sit higher, tighter lines */
 .hero h1{line-height:.98!important}
 .hero h1 .shine{line-height:.75!important;display:inline-block;margin-top:-.05em!important}
-@media (hover:hover) and (pointer:fine) and (min-width:900px){.hero{align-items:flex-start!important;padding-top:8.5rem!important;padding-bottom:6rem!important}}
 '''
 # ---------- strings for page meta (T, DESC) ----------
 ti=t.index('var T = {'); te=t.index('\n};',ti)+3

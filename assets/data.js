@@ -223,8 +223,15 @@ var ITEMS = [
   "note_en": "A dragon from a fantasy world sleeps so blissfully on a flower meadow that it seems real. The work combines my microbiology background and childhood imagination, exploring the boundary between the invisible and the visible.",
   "cls": "t3",
   "imgs": [
-   "draakon-1"
-  ]
+   "draakon-1",
+   "x-framed-dragon"
+  ],
+  "caps": {
+   "x-framed-dragon": {
+    "et": "Raamitud trükk",
+    "en": "Framed print"
+   }
+  }
  },
  {
   "id": "harilik-paevakoer",
@@ -293,8 +300,20 @@ var ITEMS = [
   "note_en": "The work depicts a sleeping kitten that has curled up. Fine and delicate lines create a warm and soft atmosphere; looking at it, you become part of the poetry of everyday life. An idyll opens up to those who take a moment to notice.",
   "cls": "t6",
   "imgs": [
-   "unenagudes-1"
-  ]
+   "unenagudes-1",
+   "x-framed-kitten",
+   "x-table-kitten"
+  ],
+  "caps": {
+   "x-framed-kitten": {
+    "et": "Raamitud trükk",
+    "en": "Framed print"
+   },
+   "x-table-kitten": {
+    "et": "Raamitud trükk",
+    "en": "Framed print"
+   }
+  }
  },
  {
   "id": "puudutus",
@@ -332,7 +351,8 @@ var ITEMS = [
   "note_en": "The painting embodies the wild and untamed aspects of feminine energy, unafraid to be raw, turbulent, or uncomfortable. Just as the sea can be calm and gently flowing or fiercely raging, the feminine nature is complex and full of contrasts.\n\n“Goddess of Inner Seas” speaks of embracing all parts of the self, both tenderness and anger, both stillness and chaos. It serves as a reminder that within us lies an entire ocean whose depths deserve respect. The painting encourages the viewer to accept their whole self, not only the parts that are comfortable or acceptable to society.",
   "cls": "t3",
   "imgs": [
-   "goddess-inner-seas-1"
+   "goddess-inner-seas-1",
+   "x-ex-goddess"
   ],
   "textimg": {
    "et": [
@@ -341,6 +361,12 @@ var ITEMS = [
    "en": [
     "goddess-inner-seas-txt-en-1"
    ]
+  },
+  "caps": {
+   "x-ex-goddess": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   }
   }
  },
  {
@@ -388,7 +414,13 @@ var ITEMS = [
    "divine-feminine-rising-2"
   ],
   "medium": "Õli lõuendil",
-  "medium_en": "Oil on canvas"
+  "medium_en": "Oil on canvas",
+  "caps": {
+   "divine-feminine-rising-2": {
+    "et": "Mockup paberitrükist",
+    "en": "Mockup of the paper print"
+   }
+  }
  },
  {
   "id": "kullastunud-veenus",
@@ -405,10 +437,78 @@ var ITEMS = [
   "note_en": "A dreamlike female figure lying on the beach sand depicts Venus rising from the murmur of the sea and the foam of the waves.",
   "cls": "t6",
   "imgs": [
-   "kullastunud-veenus-1"
+   "kullastunud-veenus-1",
+   "x-easel-veenus"
   ],
   "medium": "Akrüül ja õli lõuendil kulla detailidega",
-  "medium_en": "Acrylic and oil on canvas with gold details"
+  "medium_en": "Acrylic and oil on canvas with gold details",
+  "caps": {
+   "x-easel-veenus": {
+    "et": "Molbertil",
+    "en": "On the easel"
+   }
+  }
+ },
+ {
+  "id": "source-of-creation",
+  "cat": "paintings",
+  "title": "Loomevae läte",
+  "title_en": "The Source of Creation",
+  "year": "2023",
+  "avail": false,
+  "ask": "Küsi selle maali kohta",
+  "ask_en": "Ask about this painting",
+  "note": "Maal kujutab sümboolset elujõge, läbi mille on põimunud eksistentsi niidid. Veest sünnib ürgnaine, Jumalanna. Tõusev laine haarab ta endasse, samal ajal kui lõuendi rebenenud pind avaneb kui haav või lävi. Teos väljendab ürgset naiselikku väge, mis eksisteerib sünni ja surma vahel, sidudes need ühtseks tervikuks. Nagu mündi kaks poolt, ei saa üks eksisteerida teiseta. Nende kohtumispunktis peitub puhta loova jõu allikas.",
+  "note_en": "The painting depicts a symbolic river of life, interwoven with threads of existence. It gives birth to the primordial woman, a Goddess. A vast wave rises and engulfs her form, while the ruptured surface of the canvas opens like a wound or a threshold. It conveys primal feminine power that exists between death and birth, binding both into a unified whole. Like two sides of a coin, one cannot exist without the other. In this meeting point lies the source of pure creative force.",
+  "cls": "t2",
+  "imgs": [
+   "source-of-creation-1",
+   "x-ex-source"
+  ],
+  "textimg": {
+   "et": [
+    "source-of-creation-txt-et-1"
+   ],
+   "en": [
+    "source-of-creation-txt-en-1"
+   ]
+  },
+  "caps": {
+   "x-ex-source": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   }
+  }
+ },
+ {
+  "id": "arkamine",
+  "cat": "paintings",
+  "title": "Ärkamine",
+  "title_en": "Awakening",
+  "size": "30 × 60 cm",
+  "size_en": "30 × 60 cm",
+  "avail": false,
+  "ask": "Küsi selle maali kohta",
+  "ask_en": "Ask about this painting",
+  "cls": "t1",
+  "imgs": [
+   "arkamine-1",
+   "x-ex-arkamine",
+   "x-easel-arkamine"
+  ],
+  "medium": "Õli lõuendil",
+  "medium_en": "Oil on canvas",
+  "status": "sold",
+  "caps": {
+   "x-ex-arkamine": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-easel-arkamine": {
+    "et": "Molbertil",
+    "en": "On the easel"
+   }
+  }
  },
  {
   "id": "iirise-oitsemine-1",
@@ -430,8 +530,45 @@ var ITEMS = [
   "note_en": "This is the first work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
   "cls": "t1",
   "imgs": [
-   "iirise-oitsemine-1"
-  ]
+   "iirise-oitsemine-1",
+   "x-proc-light",
+   "x-proc-shadow",
+   "x-proc-print",
+   "x-ex-gallery",
+   "x-ex-wall",
+   "x-ex-knit",
+   "x-ex-crowd"
+  ],
+  "caps": {
+   "x-proc-light": {
+    "et": "Valguse peegeldus",
+    "en": "Reflection of light"
+   },
+   "x-proc-shadow": {
+    "et": "Varjuga kontrasti visualiseerimine",
+    "en": "Visualising contrast with shadow"
+   },
+   "x-proc-print": {
+    "et": "Trükkimise protsess",
+    "en": "Printmaking process"
+   },
+   "x-ex-gallery": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-wall": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-knit": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-crowd": {
+    "et": "Näituse avamine",
+    "en": "Exhibition opening"
+   }
+  }
  },
  {
   "id": "iirise-oitsemine-2",
@@ -453,8 +590,45 @@ var ITEMS = [
   "note_en": "This is the second work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
   "cls": "t2",
   "imgs": [
-   "iirise-oitsemine-2"
-  ]
+   "iirise-oitsemine-2",
+   "x-proc-light",
+   "x-proc-shadow",
+   "x-proc-print",
+   "x-ex-gallery",
+   "x-ex-wall",
+   "x-ex-knit",
+   "x-ex-crowd"
+  ],
+  "caps": {
+   "x-proc-light": {
+    "et": "Valguse peegeldus",
+    "en": "Reflection of light"
+   },
+   "x-proc-shadow": {
+    "et": "Varjuga kontrasti visualiseerimine",
+    "en": "Visualising contrast with shadow"
+   },
+   "x-proc-print": {
+    "et": "Trükkimise protsess",
+    "en": "Printmaking process"
+   },
+   "x-ex-gallery": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-wall": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-knit": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-crowd": {
+    "et": "Näituse avamine",
+    "en": "Exhibition opening"
+   }
+  }
  },
  {
   "id": "iirise-oitsemine-3",
@@ -476,8 +650,45 @@ var ITEMS = [
   "note_en": "This is the third work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
   "cls": "t3",
   "imgs": [
-   "iirise-oitsemine-3"
-  ]
+   "iirise-oitsemine-3",
+   "x-proc-light",
+   "x-proc-shadow",
+   "x-proc-print",
+   "x-ex-gallery",
+   "x-ex-wall",
+   "x-ex-knit",
+   "x-ex-crowd"
+  ],
+  "caps": {
+   "x-proc-light": {
+    "et": "Valguse peegeldus",
+    "en": "Reflection of light"
+   },
+   "x-proc-shadow": {
+    "et": "Varjuga kontrasti visualiseerimine",
+    "en": "Visualising contrast with shadow"
+   },
+   "x-proc-print": {
+    "et": "Trükkimise protsess",
+    "en": "Printmaking process"
+   },
+   "x-ex-gallery": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-wall": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-knit": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-crowd": {
+    "et": "Näituse avamine",
+    "en": "Exhibition opening"
+   }
+  }
  },
  {
   "id": "iirise-oitsemine-4",
@@ -499,8 +710,45 @@ var ITEMS = [
   "note_en": "This is the fourth work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
   "cls": "t4",
   "imgs": [
-   "iirise-oitsemine-4"
-  ]
+   "iirise-oitsemine-4",
+   "x-proc-light",
+   "x-proc-shadow",
+   "x-proc-print",
+   "x-ex-gallery",
+   "x-ex-wall",
+   "x-ex-knit",
+   "x-ex-crowd"
+  ],
+  "caps": {
+   "x-proc-light": {
+    "et": "Valguse peegeldus",
+    "en": "Reflection of light"
+   },
+   "x-proc-shadow": {
+    "et": "Varjuga kontrasti visualiseerimine",
+    "en": "Visualising contrast with shadow"
+   },
+   "x-proc-print": {
+    "et": "Trükkimise protsess",
+    "en": "Printmaking process"
+   },
+   "x-ex-gallery": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-wall": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-knit": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-crowd": {
+    "et": "Näituse avamine",
+    "en": "Exhibition opening"
+   }
+  }
  },
  {
   "id": "iirise-oitsemine-5",
@@ -522,8 +770,45 @@ var ITEMS = [
   "note_en": "This is the final work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
   "cls": "t5",
   "imgs": [
-   "iirise-oitsemine-5"
-  ]
+   "iirise-oitsemine-5",
+   "x-proc-light",
+   "x-proc-shadow",
+   "x-proc-print",
+   "x-ex-gallery",
+   "x-ex-wall",
+   "x-ex-knit",
+   "x-ex-crowd"
+  ],
+  "caps": {
+   "x-proc-light": {
+    "et": "Valguse peegeldus",
+    "en": "Reflection of light"
+   },
+   "x-proc-shadow": {
+    "et": "Varjuga kontrasti visualiseerimine",
+    "en": "Visualising contrast with shadow"
+   },
+   "x-proc-print": {
+    "et": "Trükkimise protsess",
+    "en": "Printmaking process"
+   },
+   "x-ex-gallery": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-wall": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-knit": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-crowd": {
+    "et": "Näituse avamine",
+    "en": "Exhibition opening"
+   }
+  }
  },
  {
   "id": "bookmarks",

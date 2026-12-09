@@ -61,6 +61,17 @@ new.append(dict(pa("kullastunud-veenus","Kullastunud Veenus","Venus Entwined in 
  "Unenäoline naisfiguur lebamas rannaliival kujutab merekohinast ja lainevahust kerkinud Veenust.",
  "A dreamlike female figure lying on the beach sand depicts Venus rising from the murmur of the sea and the foam of the waves.","t6"),
  medium="Akrüül ja õli lõuendil kulla detailidega",medium_en="Acrylic and oil on canvas with gold details"))
+new.append(dict(pa("source-of-creation","Loomevae läte","The Source of Creation",["source-of-creation-1"],"","2023",
+ "Maal kujutab sümboolset elujõge, läbi mille on põimunud eksistentsi niidid. Veest sünnib ürgnaine, Jumalanna. Tõusev laine haarab ta endasse, samal ajal kui lõuendi rebenenud pind avaneb kui haav või lävi. Teos väljendab ürgset naiselikku väge, mis eksisteerib sünni ja surma vahel, sidudes need ühtseks tervikuks. Nagu mündi kaks poolt, ei saa üks eksisteerida teiseta. Nende kohtumispunktis peitub puhta loova jõu allikas.",
+ "The painting depicts a symbolic river of life, interwoven with threads of existence. It gives birth to the primordial woman, a Goddess. A vast wave rises and engulfs her form, while the ruptured surface of the canvas opens like a wound or a threshold. It conveys primal feminine power that exists between death and birth, binding both into a unified whole. Like two sides of a coin, one cannot exist without the other. In this meeting point lies the source of pure creative force.","t2")))
+new.append(dict(pa("arkamine","Ärkamine","Awakening",["arkamine-1"],"30 × 60 cm","","","","t1"),medium="Õli lõuendil",medium_en="Oil on canvas",status="sold"))
+EX={'x-ex-gallery':("Näituse vaade","Exhibition view"),'x-ex-wall':("Näituse vaade","Exhibition view"),'x-ex-knit':("Näituse vaade","Exhibition view"),'x-ex-crowd':("Näituse avamine","Exhibition opening"),
+ 'x-proc-print':("Trükkimise protsess","Printmaking process"),'x-proc-light':("Valguse peegeldus","Reflection of light"),'x-proc-shadow':("Varjuga kontrasti visualiseerimine","Visualising contrast with shadow"),
+ 'x-framed-dragon':("Raamitud trükk","Framed print"),'x-framed-kitten':("Raamitud trükk","Framed print"),'x-table-kitten':("Raamitud trükk","Framed print"),
+ 'x-ex-goddess':("Näituse vaade","Exhibition view"),'x-ex-source':("Näituse vaade","Exhibition view"),'x-ex-arkamine':("Näituse vaade","Exhibition view"),'x-easel-arkamine':("Molbertil","On the easel"),'x-easel-veenus':("Molbertil","On the easel"),
+ 'divine-feminine-rising-2':("Mockup paberitrükist","Mockup of the paper print")}
+ADD={'iirise-oitsemine-%d'%n:['x-proc-light','x-proc-shadow','x-proc-print','x-ex-gallery','x-ex-wall','x-ex-knit','x-ex-crowd'] for n in range(1,6)}
+ADD.update({'draakon':['x-framed-dragon'],'unenagudes':['x-framed-kitten','x-table-kitten'],'goddess-inner-seas':['x-ex-goddess'],'source-of-creation':['x-ex-source'],'arkamine':['x-ex-arkamine','x-easel-arkamine'],'kullastunud-veenus':['x-easel-veenus']})
 ROM=["I","II","III","IV","V"]
 ET_W=["esimene","teine","kolmas","neljas","viimane"]; EN_W=["first","second","third","fourth","final"]
 for n in range(5):
@@ -72,8 +83,14 @@ for n in range(5):
 # prints first, bookmarks last
 paint=[i for i in items if i['cat']!='prints']; book=[dict(i,cat='misc') for i in items if i['cat']=='prints']
 out=paint+new+book
+for i in new+items:
+    pass
 TXI=json.load(open('src/textimgs.json'))
 for i in out:
     if i['id'] in TXI: i['textimg']=TXI[i['id']]
+for i in out:
+    i['imgs']=i['imgs']+ADD.get(i['id'],[])
+    caps={n:{'et':EX[n][0],'en':EX[n][1]} for n in i['imgs'] if n in EX}
+    if caps: i['caps']=caps
 json.dump(out,open('src/works.json','w'),ensure_ascii=False,indent=1)
 print([ (i['id'],i['cat']) for i in out])

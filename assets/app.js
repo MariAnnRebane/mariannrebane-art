@@ -134,6 +134,8 @@ var T = {
       function show(n) {
         var m = $("d-main"); m.className = "thumb " + p.cls + (p.imgs.length ? " real" : (n ? " v" + (n + 1) : ""));
         picture(m, p, n, true);
+        var cp = $("d-cap"); if (!cp) { cp = el("p", "cap"); cp.id = "d-cap"; $("d-thumbs").parentNode.appendChild(cp); }
+        var cc = p.caps && p.caps[p.imgs[n]]; cp.textContent = cc ? (cc[LANG] || "") : ""; cp.hidden = !cc;
         document.querySelectorAll(".mini").forEach(function (b, j) { b.setAttribute("aria-pressed", j === n ? "true" : "false"); });
       }
       var th = $("d-thumbs"); th.innerHTML = "";
