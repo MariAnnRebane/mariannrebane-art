@@ -211,7 +211,6 @@ var T = {
     var f = $("signup-form"), msg = $("signup-msg");
     f.querySelector("button").disabled = false;
     if (key === "signup_done") {
-      location.href = BASE + (LANG === "et" ? "et/" : "") + "thanks/"; return;
       f.reset(); f.hidden = true; f.style.display = "none"; msg.style.display = "none";
       var pp = document.querySelector("#signup > p[data-i=signup_p]"); if (pp) pp.style.display = "none";
       $("signup-thanks").hidden = false; $("signup").scrollIntoView({ behavior: "smooth", block: "center" });

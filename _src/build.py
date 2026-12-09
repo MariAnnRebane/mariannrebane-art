@@ -63,7 +63,6 @@ app=sub1('''    var h = location.hash.replace("#", "").split("?")[0];
     if (hs === "subscribed" || hs === "subscribe-error") {
       var sk = hs === "subscribed" ? "sub_ok" : "sub_err";
       history.replaceState(null, "", location.pathname + location.search);''',app)
-app=sub1('    if (key === "signup_done") {\n','    if (key === "signup_done") {\n      location.href = BASE + (LANG === "et" ? "et/" : "") + "thanks/"; return;\n',app)
 app=sub1('a.href = "#" + c;','a.href = hrefP(c);',app)
 app=sub1('pv.href = "#" + prev.id;','pv.href = hrefI(prev.id); $("d-back").href = hrefP(p.cat); document.querySelector(".pager a[data-i=all]").href = hrefP(p.cat);',app)
 app=sub1('nx.href = "#" + next.id;','nx.href = hrefI(next.id);',app)
@@ -191,17 +190,14 @@ def render(page,lang,id=None):
     h+=b+'<script>window.PAGE=%s;</script>\n<script src="%sassets/sparkle.js?v=%s"></script>\n<script src="%sassets/data.js?v=%s"></script>\n<script src="%sassets/app.js?v=%s"></script>\n</body>\n</html>\n'%(pg_js,base,V,base,V,base,V)
     return h
 
-TH={'en':dict(t='Thank you ✦',a="You're almost on the list. I've just sent you an email. Open it and click the confirmation link, and then you'll hear from me when new paintings and exhibitions arrive.",
-  t2="You're on the list ✦",a2="Thank you for joining. I'll let you know when new paintings and exhibitions are coming.",btn='Back to my website',ti='Thank you'),
- 'et':dict(t='Aitäh ✦',a="Oled peaaegu listis. Saatsin sulle just kirja. Ava see ja vajuta kinnituslingile, siis annan sulle teada uutest maalidest ja näitustest.",
-  t2="Oled listis ✦",a2="Aitäh, et liitusid. Annan sulle teada, kui tulemas on uusi maale ja näitusi.",btn='Tagasi veebilehele',ti='Aitäh')}
+TH={'en':dict(t="Thank you, you're on the list ✦",a="Thank you for joining. I'll let you know when new paintings and exhibitions are coming.",btn='Back to my website',ti='Thank you'),
+ 'et':dict(t='Aitäh, oled listis ✦',a="Aitäh, et liitusid. Annan sulle teada, kui tulemas on uusi maale ja näitusi.",btn='Tagasi veebilehele',ti='Aitäh')}
 def render_thanks(lang):
     base=base_of('thanks',lang); X=TH[lang]; home=base+('et/' if lang=='et' else '')
     other=SITE_URL+'/'+path_of('thanks','et' if lang=='en' else 'en')
     h='<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>%s – %s</title>\n<meta name="robots" content="noindex">\n<meta name="theme-color" content="#2a1650">\n'%(lang,X['ti'],NAME)
     h+='<link rel="icon" type="image/png" href="%sassets/favicon.png">\n<link rel="stylesheet" href="%sassets/site.css?v=%s">\n<style>.thx{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 0}.thx h1{font-size:clamp(2.8rem,9vw,5rem);margin:0 0 1rem}.thx p{max-width:30rem;margin:0 auto 2rem;font-size:1.2rem;line-height:1.6}.thx .btn{display:inline-block}</style>\n</head>\n<body>'%(base,base,V)
     h+='<canvas id="sparkle" aria-hidden="true"></canvas>\n<div class="wrap"><nav><a class="brand" href="%s"><span class="fox-s" aria-hidden="true"></span>Mari Ann Rebane</a></nav>\n<main><section class="thx"><h1 id="th">%s</h1><p id="tp">%s</p><a class="btn" href="%s">%s</a></section></main></div>\n'%(home,X['t'],X['a'],home,X['btn'])
-    h+='<script>if(/confirmed|subscribed/.test(location.search+location.hash)){document.getElementById("th").textContent=%s;document.getElementById("tp").textContent=%s;}</script>\n'%(json.dumps(X['t2'],ensure_ascii=False),json.dumps(X['a2'],ensure_ascii=False))
     h+='<script src="%sassets/sparkle.js?v=%s"></script>\n</body>\n</html>\n'%(base,V)
     return h
 for lang in ('en','et'):
