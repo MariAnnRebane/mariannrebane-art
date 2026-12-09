@@ -541,6 +541,9 @@ main.out ~ .signup,main.out ~ footer{opacity:0}
 .hero{min-height:max(560px,min(calc(min(52vw,660px) * 1.25),100svh));padding-top:6.5rem;padding-bottom:7rem}
 }
 
+.thumb.paper{background:#f4f1ec!important}
+.work .thumb.paper img,.work:hover .thumb.paper img{object-fit:contain!important;width:100%!important;height:100%!important;border-color:transparent!important;border-radius:0!important}
+.work:hover .thumb.paper{background:#f4f1ec!important;border-color:var(--line)!important}
 .hero .copy{max-width:min(40rem,calc(52vw - 2rem))!important}
 .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)!important}
 .hero h1 .shine{font-size:1.7em!important}

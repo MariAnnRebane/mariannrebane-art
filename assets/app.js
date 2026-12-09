@@ -71,7 +71,7 @@ var T = {
   }
   function card(it) {
     var a = el("a", "work"); a.href = hrefI(it.id);
-    var t = el("div", "thumb " + it.cls); picture(t, it, 0); realShape(t, it);
+    var t = el("div", "thumb " + it.cls); picture(t, it, 0); if (it.cat !== "paintings") t.classList.add("paper"); else realShape(t, it);
     a.appendChild(t); a.appendChild(el("h3", "", L(it, "title")));
     var meta = [L(it, "mshort") || L(it, "medium"), L(it, "size") && L(it, "size").replace(/ /g, "\u00a0"), L(it, "price")].filter(Boolean).join(" · "); if (meta) a.appendChild(el("span", "", meta));
     if (it.status === "sold") a.appendChild(el("span", "soldtag", tr("sold")));

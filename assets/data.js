@@ -268,6 +268,58 @@ var ITEMS = [
   ]
  },
  {
+  "id": "goddess-inner-seas",
+  "cat": "paintings",
+  "title": "Sisevete Jumalanna",
+  "title_en": "Goddess of the Inner Seas",
+  "size": "60 × 80 cm",
+  "size_en": "60 × 80 cm",
+  "year": "2024",
+  "avail": false,
+  "ask": "Küsi selle maali kohta",
+  "ask_en": "Ask about this painting",
+  "note": "Maal kehastab naisenergia metsikut ja kontrollimatut poolt, mis ei karda olla toores, tormiline ega ebamugav. Nii nagu meri võib olla vaikselt voolav või raevukalt möllav, on ka naiselik olemus mitmetahuline ja täis vastandeid.\n\n„Sisevete Jumalanna“ räägib enda kõigi külgede omaksvõtmisest. Nii hellusest kui ka vihast, nii rahust kui ka kaosest. Ta tuletab meelde, et meie sisemaailmas peitub terve ookean, mille sügavused väärivad austust. Maal ajendab vaatajat aktsepteerima oma täielikku mina, mitte ainult neid osi, mis on ühiskonnale mugavad.",
+  "note_en": "The painting embodies the wild and untamed aspects of feminine energy, unafraid to be raw, turbulent, or uncomfortable. Just as the sea can be calm and gently flowing or fiercely raging, the feminine nature is complex and full of contrasts.\n\n“Goddess of Inner Seas” speaks of embracing all parts of the self, both tenderness and anger, both stillness and chaos. It serves as a reminder that within us lies an entire ocean whose depths deserve respect. The painting encourages the viewer to accept their whole self, not only the parts that are comfortable or acceptable to society.",
+  "cls": "t3",
+  "imgs": [
+   "goddess-inner-seas-1"
+  ]
+ },
+ {
+  "id": "let-me-be-like-water",
+  "cat": "paintings",
+  "title": "Luba mul olla nagu vesi",
+  "title_en": "Let Me Be Like Water",
+  "size": "60 × 80 cm",
+  "size_en": "60 × 80 cm",
+  "year": "2024",
+  "avail": false,
+  "ask": "Küsi selle maali kohta",
+  "ask_en": "Ask about this painting",
+  "note": "~Armastuskiri usaldusele~\n\nMaalil kajastub lihtsuse võlu, kui lased endal olla kantud ja hoitud. Teos tähistab ilu, mida me tihti ei märka – argiseid sädelusi. See on visuaalne sukeldumine vee maailma: helkiv valgus, värskendavad kosed, udu sees peituvad lohevaimud.\n\nLuba end kaotada vormi, mis on voolav, hoomamatu ja pidevas muutumises. Selle maali energia on kerge, kiirgav ja puhastav, justkui hõljuksid rõõmuvoos.",
+  "note_en": "~A Love Letter to Trust~\n\nThe painting reflects the beauty of simplicity, allowing oneself to be carried and held. It celebrates what often goes unnoticed, the quiet sparkles of everyday moments. It is a visual immersion into the realm of water: shimmering light, refreshing cascades, and dragon spirits hidden within the mist.\n\nAllow yourself to dissolve into a form that is fluid, intangible, and ever-changing. The energy of the painting is light, radiant, and cleansing, as if drifting within a current of joy.",
+  "cls": "t4",
+  "imgs": [
+   "let-me-be-like-water-1"
+  ]
+ },
+ {
+  "id": "divine-feminine-rising",
+  "cat": "paintings",
+  "title": "Püha naiselikkuse tärkamine",
+  "title_en": "Divine Feminine Rising",
+  "avail": false,
+  "ask": "Küsi selle maali kohta",
+  "ask_en": "Ask about this painting",
+  "note": "See õlimaal sündis sügavas meditatsioonilises meeleseisundis, kus intuitiivsed sisemised peegeldused võtsid kuju vormide ja värvidena. Kompositsioon aktiveerib loomisväge, pehmet, ent enesekindlat olemisviisi ja imesid.\n\nTaustatoon annab maalile sooja ja toetava atmosfääri, kus saab sündida Jumalanna. Ta saab alguse veest ja merikarbist, mis viitab pühale naiselikkusele. Elu enda vetest vormub pärl, mis transformeerub ohakaks. Ohakad võivad küll okkalised olla, kuid nende õis on imekaunis, särav ja õrn. See paradoksaalsus peegeldab iseenda pehmuse ja samas väärtuse ning väe hoidmist.\n\nKogu lugu kulmineerub vertikaalselt taevasse, kus õrnad tiivad pakuvad edasist juhatust ja ühendust vaimse sfääriga, sisemise häälega, mis kõnetab neid, kes kuulavad.",
+  "note_en": "This oil painting was born in a deeply meditative state, where intuitive inner reflections took shape as forms and colours. The composition awakens creative power, a soft yet self-assured way of being, and miracles.\n\nThe background tone gives the painting a warm and supportive atmosphere in which a Goddess can be born. She begins in water and a seashell, which points to sacred femininity. From the waters of life itself a pearl is formed, which transforms into a thistle. Thistles may be thorny, but their blossom is wonderfully beautiful, radiant and delicate. This paradox reflects holding one’s own softness together with one’s worth and power.\n\nThe whole story culminates vertically towards the sky, where delicate wings offer further guidance and a connection with the spiritual realm, with the inner voice that speaks to those who listen.",
+  "cls": "t5",
+  "imgs": [
+   "divine-feminine-rising-1",
+   "divine-feminine-rising-2"
+  ]
+ },
+ {
   "id": "iirise-oitsemine-1",
   "cat": "prints",
   "title": "Iirise õitsemine – I",
