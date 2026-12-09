@@ -540,3 +540,11 @@ main.out ~ .signup,main.out ~ footer{opacity:0}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){
 .hero{min-height:max(560px,min(calc(min(52vw,660px) * 1.25),100svh));padding-top:6.5rem;padding-bottom:7rem}
 }
+
+.hero .copy{max-width:min(40rem,calc(52vw - 2rem))!important}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)!important}
+.hero h1 .shine{font-size:1.7em!important}
+/* home heading: sit higher, tighter lines */
+.hero h1{line-height:.98!important}
+.hero h1 .shine{line-height:.75!important;display:inline-block;margin-top:-.05em!important}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.hero{padding-top:4rem!important;padding-bottom:10rem!important}}

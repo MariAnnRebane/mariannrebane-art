@@ -36,6 +36,13 @@ new=[
   "Teos kujutab magavat kassipoega, kes on end kerra tõmmanud. Peened ja õrnad jooned loovad sooja ning pehme atmosfääri, mida silmitsedes oled osa igapäevaelu poeesiast. Idüll avaneb neile, kes võtavad hetke märkamiseks.",
   "The work depicts a sleeping kitten that has curled up. Fine and delicate lines create a warm and soft atmosphere; looking at it, you become part of the poetry of everyday life. An idyll opens up to those who take a moment to notice."),
 ]
+
+MU_ET="Maal kujutab kahte merineitsit hetkel, mil nad sirutuvad üksteise poole, katsudes oma peegelpiltide pinda. Neid ümbritseb sügavsinine taust, millel heljuvad valged lillemustrid – viited tsüanotüüpia trükitehnikale. Töö keskmes on liikumine, voogavus ja looduslähedus. Sabade kuldsed kaared on efektsed ka kaugemalt vaatlemiseks, kuid lilleornamentika pakub veetlust lähedalt uurimiseks.\n\nTeos lähtub ümbritsevast kontekstist: lähedal asuva kalatehase minevik on inspireerinud veealust motiivi, samas kui pargi ja taimede lähedus peegeldub taustal. Kompositsioonis on mõjutusi William Morrise illustratiivsusest ning loodusmotiivide korduvusest.\n\nSeinamaal tõlgendab Paavli illustratsioonitänava juhtmotiivi „jalutada pildiraamatus“ kui akent, mille kaudu siseneda fantaasiamaailma. Sinna, kus ka betoonpinnad võivad jutustada lugu. Merineitsid ei ela siin ainult muinasjutus, vaid toovad endaga kaasa koha kihistunud aja, looduse ja unistuse."
+MU_EN="The painting shows two mermaids at the moment they reach towards each other, touching the surface of their reflections. They are surrounded by a deep blue background where white floral patterns float – references to the cyanotype printing technique. The heart of the work is movement, flow and closeness to nature. The golden curves of the tails are striking even from a distance, while the floral ornamentation invites a closer look.\n\nThe work grows out of its surroundings: the past of the nearby fish factory inspired the underwater motif, while the nearby park and plants are reflected in the background. The composition carries influences from the illustrative style and repeating nature motifs of William Morris.\n\nThe mural interprets the guiding theme of Paavli Illustration Street, “taking a walk in a picture book”, as a window through which to step into a fantasy world – a place where even concrete surfaces can tell a story. The mermaids do not live here only in fairy tales, but bring with them the layered time, nature and dreams of the place."
+new.append(dict(id="puudutus",cat="misc",title="Puudutus",title_en="Touch",
+  medium="Seinamaal, Paavli Illustration Street, Paavli 5, Tallinn",medium_en="Mural, Paavli Illustration Street, Paavli 5, Tallinn",
+  mshort="Seinamaal",mshort_en="Mural",year="2025",avail=False,ask="Võta ühendust",ask_en="Get in touch",
+  note=MU_ET,note_en=MU_EN,cls="t1",imgs=["puudutus-1","puudutus-2"]))
 ROM=["I","II","III","IV","V"]
 ET_W=["esimene","teine","kolmas","neljas","viimane"]; EN_W=["first","second","third","fourth","final"]
 for n in range(5):
@@ -45,7 +52,7 @@ for n in range(5):
       "This is the %s work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself."%EN_W[n]))
     new[-1]["year"]="2022"
 # prints first, bookmarks last
-paint=[i for i in items if i['cat']!='prints']; book=[i for i in items if i['cat']=='prints']
+paint=[i for i in items if i['cat']!='prints']; book=[dict(i,cat='misc') for i in items if i['cat']=='prints']
 out=paint+new+book
 json.dump(out,open('src/works.json','w'),ensure_ascii=False,indent=1)
 print([ (i['id'],i['cat']) for i in out])

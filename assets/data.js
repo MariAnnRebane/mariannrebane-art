@@ -247,6 +247,27 @@ var ITEMS = [
   ]
  },
  {
+  "id": "puudutus",
+  "cat": "misc",
+  "title": "Puudutus",
+  "title_en": "Touch",
+  "medium": "Seinamaal, Paavli Illustration Street, Paavli 5, Tallinn",
+  "medium_en": "Mural, Paavli Illustration Street, Paavli 5, Tallinn",
+  "mshort": "Seinamaal",
+  "mshort_en": "Mural",
+  "year": "2025",
+  "avail": false,
+  "ask": "Võta ühendust",
+  "ask_en": "Get in touch",
+  "note": "Maal kujutab kahte merineitsit hetkel, mil nad sirutuvad üksteise poole, katsudes oma peegelpiltide pinda. Neid ümbritseb sügavsinine taust, millel heljuvad valged lillemustrid – viited tsüanotüüpia trükitehnikale. Töö keskmes on liikumine, voogavus ja looduslähedus. Sabade kuldsed kaared on efektsed ka kaugemalt vaatlemiseks, kuid lilleornamentika pakub veetlust lähedalt uurimiseks.\n\nTeos lähtub ümbritsevast kontekstist: lähedal asuva kalatehase minevik on inspireerinud veealust motiivi, samas kui pargi ja taimede lähedus peegeldub taustal. Kompositsioonis on mõjutusi William Morrise illustratiivsusest ning loodusmotiivide korduvusest.\n\nSeinamaal tõlgendab Paavli illustratsioonitänava juhtmotiivi „jalutada pildiraamatus“ kui akent, mille kaudu siseneda fantaasiamaailma. Sinna, kus ka betoonpinnad võivad jutustada lugu. Merineitsid ei ela siin ainult muinasjutus, vaid toovad endaga kaasa koha kihistunud aja, looduse ja unistuse.",
+  "note_en": "The painting shows two mermaids at the moment they reach towards each other, touching the surface of their reflections. They are surrounded by a deep blue background where white floral patterns float – references to the cyanotype printing technique. The heart of the work is movement, flow and closeness to nature. The golden curves of the tails are striking even from a distance, while the floral ornamentation invites a closer look.\n\nThe work grows out of its surroundings: the past of the nearby fish factory inspired the underwater motif, while the nearby park and plants are reflected in the background. The composition carries influences from the illustrative style and repeating nature motifs of William Morris.\n\nThe mural interprets the guiding theme of Paavli Illustration Street, “taking a walk in a picture book”, as a window through which to step into a fantasy world – a place where even concrete surfaces can tell a story. The mermaids do not live here only in fairy tales, but bring with them the layered time, nature and dreams of the place.",
+  "cls": "t1",
+  "imgs": [
+   "puudutus-1",
+   "puudutus-2"
+  ]
+ },
+ {
   "id": "iirise-oitsemine-1",
   "cat": "prints",
   "title": "Iirise õitsemine – I",
@@ -363,7 +384,7 @@ var ITEMS = [
  },
  {
   "id": "bookmarks",
-  "cat": "prints",
+  "cat": "misc",
   "title": "Järjehoidjad",
   "title_en": "Bookmarks",
   "medium": "Kvaliteetne trükk pehmel matil laminaadil",

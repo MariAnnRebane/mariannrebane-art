@@ -3,6 +3,9 @@ SITE_URL  = os.environ.get('SITE_URL',  'https://mariannrebane.github.io/mariann
 SITE_PATH = os.environ.get('SITE_PATH', '/mariannrebane-art/')
 OUT='out'
 t=open('src/stripped.html',encoding='utf8').read()
+t=t.replace('misc:"Misc"','misc:"Other projects"').replace('misc:"Varia"','misc:"Muud projektid"')
+t=t.replace('<a href="#sketchbook" data-i="sketchbook"></a>','').replace('var WORKS = ["paintings", "prints", "sketchbook", "misc"];','var WORKS = ["paintings", "prints", "misc"];')
+assert 'sketchbook"></a>' not in t
 items=json.load(open('src/works.json'))
 NAME='Mari Ann Rebane'
 
@@ -59,6 +62,19 @@ app=app[:g0]+'''  $("d-back").addEventListener("click", function (e) {
 '''+app[g1:]
 app=sub1('  applyLang();\n  requestAnimationFrame','  if (!REDIR) applyLang();\n  requestAnimationFrame',app)
 
+app=sub1('fill("more-grid", same.filter(function (i) { return i !== p; }).slice(0, 4));','fill("more-grid", same.filter(function (i) { return i !== p; }).concat(ITEMS.filter(function (i) { return i.cat !== p.cat && i.cat !== "misc"; })).slice(0, 4));',app)
+app=sub1('function bigSide() { if (BIG === null) { BIG = 0; ITEMS.forEach(function (p) { var d = dims(p); if (d) BIG = Math.max(BIG, d[0], d[1]); }); } return BIG; }','function bigSide(cat) { if (BIG === null) BIG = {}; if (BIG[cat] === undefined) { var m = 0; ITEMS.forEach(function (p) { var d = dims(p); if (d && p.cat === cat) m = Math.max(m, d[0], d[1]); }); BIG[cat] = m; } return BIG[cat]; }',app)
+app=sub1('big = bigSide(),','big = bigSide(it.cat),',app)
+app=app.replace('var BIG = null;','var BIG = null;')
+css+='''
+.hero .copy{max-width:min(40rem,calc(52vw - 2rem))!important}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem)!important}
+.hero h1 .shine{font-size:1.7em!important}
+/* home heading: sit higher, tighter lines */
+.hero h1{line-height:.98!important}
+.hero h1 .shine{line-height:.75!important;display:inline-block;margin-top:-.05em!important}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.hero{padding-top:4rem!important;padding-bottom:10rem!important}}
+'''
 # ---------- strings for page meta (T, DESC) ----------
 ti=t.index('var T = {'); te=t.index('\n};',ti)+3
 open('src/T.js','w').write(t[ti:te]+'\nvar DESC='+re.search(r'var DESC = (\{.*?\});\n',t,re.S).group(1)+';\nconsole.log(JSON.stringify({T:T,DESC:DESC}))')
@@ -77,7 +93,7 @@ def h8(*fs): return hashlib.md5(b''.join(open(OUT+'/assets/'+f,'rb').read() for 
 V=h8('site.css','sparkle.js','app.js','data.js')
 
 # ---------- pages ----------
-WORKS=['paintings','prints','sketchbook','misc']
+WORKS=['paintings','prints','misc']
 STATIC=['home','statement','exhibitions','contact','privacy','terms']+WORKS
 def esc(x): return html.escape(x,quote=True)
 def L(p,k,lang): return (lang=='en' and p.get(k+'_en')) or p.get(k)
@@ -107,8 +123,8 @@ def render(page,lang,id=None):
     ld={"@context":"https://schema.org","@type":"Person","name":NAME,"jobTitle":"Painter and printmaker","description":DESC['en'],"nationality":"Estonian","url":SITE_URL+'/',"knowsLanguage":["et","en"],"sameAs":["https://www.instagram.com/mariannrebane.art","https://www.tiktok.com/@mariannrebane.art"]}
     lds=[ld]
     if page=='work':
-        lds.append({"@context":"https://schema.org","@type":"VisualArtwork","name":L(p,'title',lang),"creator":{"@type":"Person","name":NAME},"artform":"Print" if p['cat']=='prints' else "Painting","dateCreated":p.get('year',''),"image":img,"url":canon,"description":(L(p,'note',lang) or '').split('\n')[0]})
-    noindex = page in ('sketchbook','misc') and not any(i['cat']==page for i in items)
+        lds.append({"@context":"https://schema.org","@type":"VisualArtwork","name":L(p,'title',lang),"creator":{"@type":"Person","name":NAME},"artform":"Print" if p['cat']=='prints' else ("Mural" if p['id']=='puudutus' else ("Bookmark" if p['id']=='bookmarks' else "Painting")),"dateCreated":p.get('year',''),"image":img,"url":canon,"description":(L(p,'note',lang) or '').split('\n')[0]})
+    noindex = page in ('misc',) and not any(i['cat']==page for i in items)
     h='<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'%lang
     h+='<title>%s</title>\n<meta name="description" content="%s">\n<meta name="author" content="%s">\n'%(esc(title),esc(desc),NAME)
     if noindex: h+='<meta name="robots" content="noindex">\n'
@@ -143,7 +159,7 @@ for pg in STATIC+[('work',i['id']) for i in items]:
     if isinstance(pg,tuple): kind,id=pg
     else:
         kind,id=pg,None
-        if pg in ('sketchbook','misc') and not any(i['cat']==pg for i in items): continue
+        if pg in ('misc',) and not any(i['cat']==pg for i in items): continue
     e=SITE_URL+'/'+path_of(kind,'en',id); z=SITE_URL+'/'+path_of(kind,'et',id)
     for loc in (e,z): urls.append('<url><loc>%s</loc><xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="et" href="%s"/></url>'%(loc,e,z))
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n')
