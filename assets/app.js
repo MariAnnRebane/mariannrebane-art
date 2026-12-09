@@ -76,6 +76,12 @@ var T = {
       if (fw < (it.cat === "paintings" ? 0.3 : 0.55)) { fw = it.cat === "paintings" ? 0.3 : 0.55; fh = fw / r / (4 / 3); }   // tiny works (e.g. bookmarks) stay visible
       var k = Math.min(1, 1 / fw, 1 / fh); fw = Math.min(1, fw * k); fh = Math.min(1, fh * k);
       t.style.setProperty("--fw", fw.toFixed(3)); t.style.setProperty("--fh", fh.toFixed(3));
+      // hover: the part of the picture hidden by the arch crop fades in, at the same scale as the crop
+      var gw = r < 0.75 ? 1 : r / 0.75, gh = r < 0.75 ? 1 / r / (4 / 3) : 1;
+      if ((gw > 1.02 || gh > 1.02) && !t.querySelector(".ghost")) {
+        var cap = Math.min(1, 2.4 / gw, 2.4 / gh); var g = im.cloneNode(); g.className = "ghost"; g.alt = ""; g.setAttribute("aria-hidden", "true"); g.removeAttribute("loading");
+        t.style.setProperty("--gw", (gw * cap).toFixed(3)); t.style.setProperty("--gh", (gh * cap).toFixed(3)); t.appendChild(g);
+      }
     }
     if (im.complete) go(); else im.addEventListener("load", go);
   }

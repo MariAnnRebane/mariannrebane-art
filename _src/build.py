@@ -84,6 +84,17 @@ app=sub1('if (fw < 0.3) { fw = 0.3;','if (fw < (it.cat === "paintings" ? 0.3 : 0
 app=sub1('big = bigSide(),','big = bigSide(it.cat),',app)
 app=app.replace('var BIG = null;','var BIG = null;')
 css+='''
+.work .thumb img.ghost{display:none}
+@media (min-width:761px){
+.work .thumb img{transition:none!important}
+.work:hover{position:relative;z-index:20}
+.work:hover .thumb{overflow:visible!important;border-color:var(--line)!important}
+.work:hover .thumb.paper{background:#f4f1ec!important}
+.work:hover .thumb img:not(.ghost){width:100%!important;height:100%!important;border-radius:0!important;border-color:transparent!important}
+.work .thumb img.ghost{display:block;position:absolute;left:50%;top:50%;width:calc(var(--gw,1)*100%)!important;height:calc(var(--gh,1)*100%)!important;transform:translate(-50%,-50%);object-fit:fill!important;border:0!important;border-radius:.45rem!important;opacity:0;pointer-events:none;z-index:6;box-shadow:0 0 0 2px var(--line),0 12px 32px rgba(40,10,70,.28);transition:opacity .55s ease!important}
+.work:hover .thumb img.ghost{opacity:1}
+}
+
 .soldtag{display:table!important;margin:.45rem auto 0!important;white-space:nowrap}
 .hero .m1{left:-5%!important;top:8%!important}.hero .m2{left:16%!important;top:-14%!important}.hero .m3{left:50%!important;top:-16%!important}.hero .m4{left:82%!important;top:-8%!important}.hero .m5{left:104%!important;top:28%!important}.hero .m6{left:98%!important;top:76%!important}
 .detail > *{min-width:0}
