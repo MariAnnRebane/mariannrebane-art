@@ -81,7 +81,7 @@ var T = {
       if (it.cat !== "paintings") { gw = r < 0.75 ? r / 0.75 : 1; gh = r < 0.75 ? 1 : 1 / r / (4 / 3); }   // prints: whole picture (contain)
       if (!t.querySelector(".ghost")) { t.classList.add("has-ghost");
         var cap = Math.min(1, 2.4 / gw, 2.4 / gh); var g = im.cloneNode(); g.className = "ghost"; g.alt = ""; g.setAttribute("aria-hidden", "true"); g.removeAttribute("loading");
-        t.style.setProperty("--gw", (gw * cap).toFixed(3)); t.style.setProperty("--gh", (gh * cap).toFixed(3)); t.appendChild(g);
+        t.style.setProperty("--tx", (Math.max(0, (1 - 1 / (gw * cap)) / 2) * 100).toFixed(2) + "%"); t.style.setProperty("--ty", (Math.max(0, (1 - 1 / (gh * cap)) / 2) * 100).toFixed(2) + "%"); t.style.setProperty("--gw", (gw * cap).toFixed(3)); t.style.setProperty("--gh", (gh * cap).toFixed(3)); t.appendChild(g);
       }
     }
     if (im.complete) go(); else im.addEventListener("load", go);
