@@ -541,6 +541,8 @@ main.out ~ .signup,main.out ~ footer{opacity:0}
 .hero{min-height:max(560px,min(calc(min(52vw,660px) * 1.25),100svh));padding-top:6.5rem;padding-bottom:7rem}
 }
 
+@media (min-width:761px){#feat-grid{margin-top:0}section:has(>#feat-grid)>h2{text-align:center}}
+
 .work .thumb img.ghost{display:none}
 @media (min-width:761px){
 .work .thumb img{transition:none!important}
