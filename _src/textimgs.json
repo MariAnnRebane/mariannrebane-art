@@ -1,0 +1,68 @@
+{
+ "luigeratsanik": {
+  "et": [
+   "luigeratsanik-txt-et-1",
+   "luigeratsanik-txt-et-2"
+  ],
+  "en": [
+   "luigeratsanik-txt-en-1",
+   "luigeratsanik-txt-en-2"
+  ]
+ },
+ "inner-alchemy": {
+  "et": [
+   "inner-alchemy-txt-et-1"
+  ],
+  "en": [
+   "inner-alchemy-txt-en-1"
+  ]
+ },
+ "kivil-istus": {
+  "et": [
+   "kivil-istus-txt-et-1"
+  ],
+  "en": [
+   "kivil-istus-txt-en-1"
+  ]
+ },
+ "mermaid": {
+  "et": [
+   "mermaid-txt-et-1"
+  ],
+  "en": [
+   "mermaid-txt-en-1"
+  ]
+ },
+ "inner-place-of-rest": {
+  "et": [
+   "inner-place-of-rest-txt-et-1"
+  ],
+  "en": [
+   "inner-place-of-rest-txt-en-1"
+  ]
+ },
+ "sand-drawing": {
+  "et": [
+   "sand-drawing-txt-et-1"
+  ],
+  "en": [
+   "sand-drawing-txt-en-1"
+  ]
+ },
+ "goddess-inner-seas": {
+  "et": [
+   "goddess-inner-seas-txt-et-1"
+  ],
+  "en": [
+   "goddess-inner-seas-txt-en-1"
+  ]
+ },
+ "let-me-be-like-water": {
+  "et": [
+   "let-me-be-like-water-txt-et-1"
+  ],
+  "en": [
+   "let-me-be-like-water-txt-en-1"
+  ]
+ }
+}

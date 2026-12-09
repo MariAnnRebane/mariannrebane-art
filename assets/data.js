@@ -13,7 +13,15 @@ var ITEMS = [
   "cls": "t1",
   "imgs": [
    "inner-alchemy-1"
-  ]
+  ],
+  "textimg": {
+   "et": [
+    "inner-alchemy-txt-et-1"
+   ],
+   "en": [
+    "inner-alchemy-txt-en-1"
+   ]
+  }
  },
  {
   "id": "luigeratsanik",
@@ -30,7 +38,17 @@ var ITEMS = [
   "imgs": [
    "luigeratsanik-1",
    "luigeratsanik-2"
-  ]
+  ],
+  "textimg": {
+   "et": [
+    "luigeratsanik-txt-et-1",
+    "luigeratsanik-txt-et-2"
+   ],
+   "en": [
+    "luigeratsanik-txt-en-1",
+    "luigeratsanik-txt-en-2"
+   ]
+  }
  },
  {
   "id": "kivil-istus",
@@ -46,7 +64,15 @@ var ITEMS = [
   "cls": "t3",
   "imgs": [
    "kivil-istus-1"
-  ]
+  ],
+  "textimg": {
+   "et": [
+    "kivil-istus-txt-et-1"
+   ],
+   "en": [
+    "kivil-istus-txt-en-1"
+   ]
+  }
  },
  {
   "id": "mermaid",
@@ -63,7 +89,15 @@ var ITEMS = [
   "imgs": [
    "mermaid-1",
    "mermaid-2"
-  ]
+  ],
+  "textimg": {
+   "et": [
+    "mermaid-txt-et-1"
+   ],
+   "en": [
+    "mermaid-txt-en-1"
+   ]
+  }
  },
  {
   "id": "inner-place-of-rest",
@@ -79,7 +113,15 @@ var ITEMS = [
   "cls": "t5",
   "imgs": [
    "inner-place-of-rest-1"
-  ]
+  ],
+  "textimg": {
+   "et": [
+    "inner-place-of-rest-txt-et-1"
+   ],
+   "en": [
+    "inner-place-of-rest-txt-en-1"
+   ]
+  }
  },
  {
   "id": "self-portrait",
@@ -111,7 +153,15 @@ var ITEMS = [
   "imgs": [
    "sand-drawing-1"
   ],
-  "note_en": "When we were little, my neighbour and I had our own secret spot on the beach at our country house. We decorated it with treasures we found and just played there. The soft beach sand was our endless canvas where we drew our fantasy worlds. So easily, we created a truly special place for ourselves, one that I still fondly hold in my heart today."
+  "note_en": "When we were little, my neighbour and I had our own secret spot on the beach at our country house. We decorated it with treasures we found and just played there. The soft beach sand was our endless canvas where we drew our fantasy worlds. So easily, we created a truly special place for ourselves, one that I still fondly hold in my heart today.",
+  "textimg": {
+   "et": [
+    "sand-drawing-txt-et-1"
+   ],
+   "en": [
+    "sand-drawing-txt-en-1"
+   ]
+  }
  },
  {
   "id": "mermaid-tif",
@@ -283,7 +333,15 @@ var ITEMS = [
   "cls": "t3",
   "imgs": [
    "goddess-inner-seas-1"
-  ]
+  ],
+  "textimg": {
+   "et": [
+    "goddess-inner-seas-txt-et-1"
+   ],
+   "en": [
+    "goddess-inner-seas-txt-en-1"
+   ]
+  }
  },
  {
   "id": "let-me-be-like-water",
@@ -301,23 +359,36 @@ var ITEMS = [
   "cls": "t4",
   "imgs": [
    "let-me-be-like-water-1"
-  ]
+  ],
+  "textimg": {
+   "et": [
+    "let-me-be-like-water-txt-et-1"
+   ],
+   "en": [
+    "let-me-be-like-water-txt-en-1"
+   ]
+  }
  },
  {
   "id": "divine-feminine-rising",
   "cat": "paintings",
   "title": "Püha naiselikkuse tärkamine",
   "title_en": "Divine Feminine Rising",
+  "size": "60 × 80 cm",
+  "size_en": "60 × 80 cm",
+  "year": "2024",
   "avail": false,
   "ask": "Küsi selle maali kohta",
   "ask_en": "Ask about this painting",
   "note": "See õlimaal sündis sügavas meditatsioonilises meeleseisundis, kus intuitiivsed sisemised peegeldused võtsid kuju vormide ja värvidena. Kompositsioon aktiveerib loomisväge, pehmet, ent enesekindlat olemisviisi ja imesid.\n\nTaustatoon annab maalile sooja ja toetava atmosfääri, kus saab sündida Jumalanna. Ta saab alguse veest ja merikarbist, mis viitab pühale naiselikkusele. Elu enda vetest vormub pärl, mis transformeerub ohakaks. Ohakad võivad küll okkalised olla, kuid nende õis on imekaunis, särav ja õrn. See paradoksaalsus peegeldab iseenda pehmuse ja samas väärtuse ning väe hoidmist.\n\nKogu lugu kulmineerub vertikaalselt taevasse, kus õrnad tiivad pakuvad edasist juhatust ja ühendust vaimse sfääriga, sisemise häälega, mis kõnetab neid, kes kuulavad.",
-  "note_en": "This oil painting was born in a deeply meditative state, where intuitive inner reflections took shape as forms and colours. The composition awakens creative power, a soft yet self-assured way of being, and miracles.\n\nThe background tone gives the painting a warm and supportive atmosphere in which a Goddess can be born. She begins in water and a seashell, which points to sacred femininity. From the waters of life itself a pearl is formed, which transforms into a thistle. Thistles may be thorny, but their blossom is wonderfully beautiful, radiant and delicate. This paradox reflects holding one’s own softness together with one’s worth and power.\n\nThe whole story culminates vertically towards the sky, where delicate wings offer further guidance and a connection with the spiritual realm, with the inner voice that speaks to those who listen.",
+  "note_en": "This oil painting came to life through a meditative state of mind, a space where fluid and intuitive reflections took form in shape and colours. The composition feels like a portal that is meant to activate the feeling of creation, of soft yet confident way of being and miracles.\n\nThe soft pink hues wrap the story within a nurturing atmosphere, where a Goddess can be born. She is formed of water, sourcing from a seashell that is the basis of divine feminine. From the waters of life itself a pearl blooms into a thistle. Thistles can be prickly, but they are also strong, show a strength of character and provide protection against harm.\n\nIt all ascends to ethereal and fragile wings, that hint to connection to the spiritual realm, the inner voice, that guides the ones who listen.",
   "cls": "t5",
   "imgs": [
    "divine-feminine-rising-1",
    "divine-feminine-rising-2"
-  ]
+  ],
+  "medium": "Õli lõuendil",
+  "medium_en": "Oil on canvas"
  },
  {
   "id": "kullastunud-veenus",
