@@ -320,6 +320,26 @@ var ITEMS = [
   ]
  },
  {
+  "id": "kullastunud-veenus",
+  "cat": "paintings",
+  "title": "Kullastunud Veenus",
+  "title_en": "Venus Entwined in Gold",
+  "size": "46 × 55 cm",
+  "size_en": "46 × 55 cm",
+  "year": "2023",
+  "avail": false,
+  "ask": "Küsi selle maali kohta",
+  "ask_en": "Ask about this painting",
+  "note": "Unenäoline naisfiguur lebamas rannaliival kujutab merekohinast ja lainevahust kerkinud Veenust.",
+  "note_en": "A dreamlike female figure lying on the beach sand depicts Venus rising from the murmur of the sea and the foam of the waves.",
+  "cls": "t6",
+  "imgs": [
+   "kullastunud-veenus-1"
+  ],
+  "medium": "Akrüül ja õli lõuendil kulla detailidega",
+  "medium_en": "Acrylic and oil on canvas with gold details"
+ },
+ {
   "id": "iirise-oitsemine-1",
   "cat": "prints",
   "title": "Iirise õitsemine – I",
