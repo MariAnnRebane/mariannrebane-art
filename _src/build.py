@@ -83,6 +83,9 @@ app=sub1('if (fw < 0.3) { fw = 0.3;','if (fw < (it.cat === "paintings" ? 0.3 : 0
 app=sub1('big = bigSide(),','big = bigSide(it.cat),',app)
 app=app.replace('var BIG = null;','var BIG = null;')
 css+='''
+.detail > *{min-width:0}
+.thumbs{display:flex!important;flex-wrap:wrap!important;gap:.5rem!important}
+.cap{font-size:.92rem;color:var(--muted);margin:.6rem 0 0;font-style:italic}
 .work .thumb.paper{background:#f4f1ec}
 .work:hover .thumb.paper{background:transparent!important;border-color:transparent!important}
 .view > section:first-child{padding-top:.4rem!important}
