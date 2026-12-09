@@ -1,0 +1,51 @@
+import json
+old=json.load(open('src/items_old.json'))
+items=[]
+for it in old:
+    it=dict(it); it['imgs']=[f"{it['id']}-{n+1}" for n in range(len(it['imgs']))]; items.append(it)
+by={i['id']:i for i in items}
+by['sand-drawing'].update(
+ title="Lapsepõlve salapaik", title_en="A Childhood Hideaway",
+ note="Väiksena oli meil naabritüdrukuga maakodu rannas oma salapaik. Kaunistasime seda leitud aaretega ja mängisime seal niisama. Pehme rannaliiv oli meie lõputu lõuend, kuhu joonistasime oma fantaasiamaailmu. Nii lihtsalt saime luua endile täiesti erilise koha, mis siiani on helgelt hinges meeles.",
+ note_en="When we were little, my neighbour and I had our own secret spot on the beach at our country house. We decorated it with treasures we found and just played there. The soft beach sand was our endless canvas where we drew our fantasy worlds. So easily, we created a truly special place for ourselves, one that I still fondly hold in my heart today.")
+by['mermaid-tif'].update(title="Vetikajuuksed", title_en="Seaweed Hair")
+TECH_ET="Kuivnõel ja monotüüpia sügavtrükipaberil, taaskasutatud plastmassist alusel"
+TECH_EN="Drypoint and monotype on intaglio paper, on a recycled plastic base"
+def pr(id,title,title_en,cls,imgs,medium,medium_en,mshort,mshort_en,size,size_en,edition,note,note_en):
+    d=dict(id=id,cat="prints",title=title,title_en=title_en,medium=medium,medium_en=medium_en,mshort=mshort,mshort_en=mshort_en,
+      size=size,size_en=size_en,edition=edition,year="2024",avail=False,ask="Küsi selle trüki kohta",ask_en="Ask about this print",
+      note=note,note_en=note_en,cls=cls,imgs=imgs)
+    return {k:v for k,v in d.items() if v not in (None,"")}
+new=[
+ pr("haldjas","Haldjas","Fairy","t2",["haldjas-1","haldjas-2"],TECH_ET,TECH_EN,"Kuivnõel ja monotüüpia","Drypoint and monotype","Ø 10 cm","Ø 10 cm","10",
+  "Miniatuurne haldjas kujutab valguse ja varju sümbioosi, mille varjundid on välja toodud monotüüpiaga. Plaadi eri tõmmiste tonaalsusemäng sümboliseerib seda, et nii sisemised hirmud ja kahtlused kui ka rõõmuhetked on kõik maagia osad. Valgus ja pimedus loovad koos ilu, mille haldjas hellalt esile toob.",
+  "The miniature fairy depicts a symbiosis of light and shadow, the shades of which are brought out in monotype. The play of tonality in the different prints of the plate symbolizes that both inner fears and doubts, as well as moments of joy, are all parts of magic. Light and darkness together create a beauty that the fairy tenderly brings out."),
+ pr("draakon","Draakon","Dragon","t3",["draakon-1"],TECH_ET,TECH_EN,"Kuivnõel ja monotüüpia","Drypoint and monotype","Ø 10 cm","Ø 10 cm","10",
+  "Fantaasiamaailmast väljunud draakon magab nii õndsalt lillemurul, et tundub justkui päris. Teos ühendab minu mikrobioloogia tausta ja lapsepõlve kujutlusvõime, uurides nähtamatu ja nähtava piiri.",
+  "A dragon from a fantasy world sleeps so blissfully on a flower meadow that it seems real. The work combines my microbiology background and childhood imagination, exploring the boundary between the invisible and the visible."),
+ pr("harilik-paevakoer","Harilik päevakoer","Garden Tiger Moth","t4",["harilik-paevakoer-1"],
+  "Kuivnõel sügavtrükipaberil, taaskasutatud plastmassist alusel","Drypoint on intaglio paper, on a recycled plastic base","Kuivnõel","Drypoint","Ø 9,5 cm","Ø 9.5 cm","10",
+  "Silmatorkava tiivamustriga Eestis leiduv liblikas valiti 2021. aasta liblikaks. Hoolimata oma nimest ja välimusest on tegemist hämarikuliblikaga, seega pimeduses öösiti ei ole paljud ta tiibu kohanud. Need mainitud paradoksaalsused olid niivõrd köitvad, et inspireerisid mind jäädvustama teda öövalgusele omase hallskaala raames paberile. Peatumishetk tavaelus, uudses perspektiivis. Vaid oma vaatepunkti muutes võime avastada argielust imesid.",
+  "A butterfly found in Estonia with a striking wing pattern was chosen as the 2021 Butterfly of the Year. Despite its name and appearance, it is a moth, so not many people have come across its wings in the dark at night. These paradoxes were so fascinating that they inspired me to capture it on paper in the grayscale frame typical of night light. A moment of pause in ordinary life, in a new perspective. Only by changing our perspective can we discover the wonders of everyday life."),
+ pr("kuma","Kuma","Glow","t5",["kuma-1","kuma-2"],
+  "Kuivnõel ja monotüüpia sügavtrükipaberil, taaskasutatud tetrapakist alusel","Drypoint and monotype on intaglio paper, on a recycled Tetra Pak base","Kuivnõel ja monotüüpia","Drypoint and monotype","8,4 × 18,5 cm","8.4 × 18.5 cm","15",
+  "Ood merele. Maailm maailmas – maastikuvaade, mille pilvemustrist saab näha paralleeluniversumist piiluvaid loomakesi. Pilved ja vee sillerdus on lisatud kasutades monotüüpiat, seega on iga tõmmis tabatud hetk, mis peegeldab pilvede ainulaadsust ja kiiret liikumist, looduse pidevat muutumist.",
+  "Ode to the sea. A world within a world – a landscape view in whose cloud pattern you can see little animals peeping in from a parallel universe. The clouds and the iridescence of the water are added using monotype, so each print is a captured moment that reflects the uniqueness and rapid movement of the clouds, the constant change of nature."),
+ pr("unenagudes","Unenägudes","In Dreams","t6",["unenagudes-1"],
+  "Kuivnõel sügavtrükipaberil, taaskasutatud plastmassist alusel","Drypoint on intaglio paper, on a recycled plastic base","Kuivnõel","Drypoint","Ø 8 cm","Ø 8 cm","10",
+  "Teos kujutab magavat kassipoega, kes on end kerra tõmmanud. Peened ja õrnad jooned loovad sooja ning pehme atmosfääri, mida silmitsedes oled osa igapäevaelu poeesiast. Idüll avaneb neile, kes võtavad hetke märkamiseks.",
+  "The work depicts a sleeping kitten that has curled up. Fine and delicate lines create a warm and soft atmosphere; looking at it, you become part of the poetry of everyday life. An idyll opens up to those who take a moment to notice."),
+]
+ROM=["I","II","III","IV","V"]
+ET_W=["esimene","teine","kolmas","neljas","viimane"]; EN_W=["first","second","third","fourth","final"]
+for n in range(5):
+    new.append(pr("iirise-oitsemine-%d"%(n+1),"Iirise õitsemine – "+ROM[n],"The Blooming of the Iris – "+ROM[n],"t%d"%(n%6+1),["iirise-oitsemine-%d"%(n+1)],
+      "Kuivnõel taaskasutatud plastmassist alusel","Drypoint on a recycled plastic plate","Kuivnõel","Drypoint","Ø 8 cm","Ø 8 cm","10",
+      "See on %s teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise."%ET_W[n],
+      "This is the %s work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself."%EN_W[n]))
+    new[-1]["year"]="2022"
+# prints first, bookmarks last
+paint=[i for i in items if i['cat']!='prints']; book=[i for i in items if i['cat']=='prints']
+out=paint+new+book
+json.dump(out,open('src/works.json','w'),ensure_ascii=False,indent=1)
+print([ (i['id'],i['cat']) for i in out])

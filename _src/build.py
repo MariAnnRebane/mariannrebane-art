@@ -1,0 +1,155 @@
+import re, json, os, shutil, hashlib, subprocess, sys, html
+SITE_URL  = os.environ.get('SITE_URL',  'https://mariannrebane.github.io/mariannrebane-art')
+SITE_PATH = os.environ.get('SITE_PATH', '/mariannrebane-art/')
+OUT='out'
+t=open('src/stripped.html',encoding='utf8').read()
+items=json.load(open('src/works.json'))
+NAME='Mari Ann Rebane'
+
+# ---------- split the old single file ----------
+css=t[t.index('<style>')+7:t.index('</style>')]
+body=t[t.index('<body>')+6:t.index('<script>\n// Sparkle')]
+sp0=t.index('<script>\n// Sparkle')+len('<script>\n'); sparkle=t[sp0:t.index('</script>',sp0)]
+ap0=t.index('<script>\n// ---- EDIT HERE')+len('<script>\n'); app=t[ap0:t.index('</script>',ap0)]
+
+# ---------- CSS ----------
+css=css.replace('@@2@@','fox.png')
+for n,f in ((3,'quicksand'),(4,'imfell'),(5,'emily-austin')): css=css.replace('@@%d@@'%n,'fonts/%s.woff'%f)
+assert '@@' not in css, re.findall(r'.{30}@@\d+@@',css)
+# ---------- JS ----------
+def sub1(a,b,txt):
+    assert txt.count(a)==1,(txt.count(a),a[:70]); return txt.replace(a,b)
+s=app.index('// ---- EDIT HERE'); e=app.index('var EXH = {'); app=app[:s]+app[e:]
+app=sub1('var LANG = "en", NAME = "Mari Ann Rebane";','var P = window.PAGE || { page: "home", lang: "en", base: "" }, LANG = P.lang, NAME = "Mari Ann Rebane", BASE = P.base || "";',app)
+app=sub1('  function $(id) { return document.getElementById(id); }','''  function $(id) { return document.getElementById(id); }
+  function pre(l) { return l === "et" ? "et/" : ""; }
+  function hrefP(pg, l) { return (BASE + pre(l || LANG) + (pg === "home" ? "" : pg + "/")) || "./"; }
+  function hrefI(id, l) { return BASE + pre(l || LANG) + "work/" + id + "/"; }
+  function imgU(f, big) { return BASE + "assets/img/" + f + (big ? "" : "-s") + ".jpg"; }
+  var REDIR = false;
+  (function () { var hs = location.hash.replace("#", "").split("?")[0]; if (P.page === "home" && hs && hs !== "subscribed" && hs !== "subscribe-error") { var tgt = ITEMS.some(function (p) { return p.id === hs; }) ? hrefI(hs) : (PAGES.indexOf(hs) > 0 ? hrefP(hs) : null); if (tgt) { REDIR = true; location.replace(tgt); } } })();''',app)
+app=sub1('function picture(box, it, n) {','function picture(box, it, n, big) {',app)
+app=sub1('im.src = it.imgs[n]; im.alt = L(it, "title")','im.src = imgU(it.imgs[n], big); if (!big) im.loading = "lazy"; im.alt = L(it, "title")',app)
+app=sub1('picture(m, p, n);','picture(m, p, n, true);',app)
+app=sub1('im.src = p.imgs[n]; im.alt = "";','im.src = imgU(p.imgs[n]); im.alt = "";',app)
+app=sub1('a.href = "#" + it.id;','a.href = hrefI(it.id);',app)
+app=sub1('var meta = [L(it, "medium"), it.size && it.size.replace(/ /g, "\\u00a0"), L(it, "price")]','var meta = [L(it, "mshort") || L(it, "medium"), L(it, "size") && L(it, "size").replace(/ /g, "\\u00a0"), L(it, "price")]',app)
+app=sub1('var m = (it.size || "").match(/(\\d+(?:[.,]\\d+)?)\\s*[×xX]\\s*(\\d+(?:[.,]\\d+)?)/); return m ? [parseFloat(m[1].replace(",", ".")), parseFloat(m[2].replace(",", "."))] : null;',
+ 'var sz = it.size || "", m = sz.match(/(\\d+(?:[.,]\\d+)?)\\s*[×xX]\\s*(\\d+(?:[.,]\\d+)?)/); if (m) return [parseFloat(m[1].replace(",", ".")), parseFloat(m[2].replace(",", "."))]; var o = sz.match(/Ø\\s*(\\d+(?:[.,]\\d+)?)/); return o ? [parseFloat(o[1].replace(",", ".")), parseFloat(o[1].replace(",", "."))] : null;',app)
+app=sub1('''    var h = location.hash.replace("#", "").split("?")[0];
+    if (h === "subscribed" || h === "subscribe-error") {
+      var sk = h === "subscribed" ? "sub_ok" : "sub_err";
+      history.replaceState(null, "", location.pathname + location.search);
+      h = "";''','''    var h = P.page === "work" ? P.id : P.page, hs = location.hash.replace("#", "").split("?")[0];
+    if (hs === "subscribed" || hs === "subscribe-error") {
+      var sk = hs === "subscribed" ? "sub_ok" : "sub_err";
+      history.replaceState(null, "", location.pathname + location.search);''',app)
+app=sub1('a.href = "#" + c;','a.href = hrefP(c);',app)
+app=sub1('pv.href = "#" + prev.id;','pv.href = hrefI(prev.id); $("d-back").href = hrefP(p.cat); document.querySelector(".pager a[data-i=all]").href = hrefP(p.cat);',app)
+app=sub1('nx.href = "#" + next.id;','nx.href = hrefI(next.id);',app)
+app=sub1('["size", p.size], ["price"','["size", L(p, "size")], ["edition", L(p, "edition")], ["price"',app)
+app=sub1('[L(pp, "medium"), pp.size, pp.year]','[L(pp, "medium"), L(pp, "size"), pp.year]',app)
+app=sub1('size:"Size",','size:"Size", edition:"Edition",',app)
+app=sub1('size:"Mõõdud",','size:"Mõõdud", edition:"Tiraaž",',app)
+app=sub1('$("lang").onclick = function () { LANG = LANG === "en" ? "et" : "en"; applyLang(); };','$("lang").onclick = function () { var o = LANG === "en" ? "et" : "en"; location.href = P.page === "work" ? hrefI(P.id, o) : hrefP(P.page, o); };',app)
+g0=app.index('\n  function go() {\n    var m = document.querySelector("main")')+1; g1=app.index('  applyLang();\n  requestAnimationFrame')
+app=app[:g0]+'''  $("d-back").addEventListener("click", function (e) {
+    try { var r = document.referrer; if (r && r.indexOf(location.origin) === 0 && history.length > 1 && !/\\/work\\//.test(r)) { e.preventDefault(); history.back(); } } catch (_) {}
+  });
+'''+app[g1:]
+app=sub1('  applyLang();\n  requestAnimationFrame','  if (!REDIR) applyLang();\n  requestAnimationFrame',app)
+
+# ---------- strings for page meta (T, DESC) ----------
+ti=t.index('var T = {'); te=t.index('\n};',ti)+3
+open('src/T.js','w').write(t[ti:te]+'\nvar DESC='+re.search(r'var DESC = (\{.*?\});\n',t,re.S).group(1)+';\nconsole.log(JSON.stringify({T:T,DESC:DESC}))')
+M=json.loads(subprocess.check_output(['node','src/T.js']))
+T_,DESC=M['T'],M['DESC']
+
+# ---------- assets ----------
+os.makedirs(OUT+'/assets/fonts',exist_ok=True)
+open(OUT+'/assets/site.css','w',encoding='utf8').write(css)
+open(OUT+'/assets/sparkle.js','w',encoding='utf8').write(sparkle)
+open(OUT+'/assets/app.js','w',encoding='utf8').write(app)
+open(OUT+'/assets/data.js','w',encoding='utf8').write('var ITEMS = '+json.dumps(items,ensure_ascii=False,indent=1)+';\n')
+for n,f in ((3,'quicksand'),(4,'imfell'),(5,'emily-austin')): shutil.copy('src/raw/%d.woff'%n,OUT+'/assets/fonts/%s.woff'%f)
+shutil.copy('src/raw/2.png',OUT+'/assets/fox.png'); shutil.copy('src/raw/0.png',OUT+'/assets/favicon.png'); shutil.copy('src/raw/1.png',OUT+'/assets/apple-touch-icon.png')
+def h8(*fs): return hashlib.md5(b''.join(open(OUT+'/assets/'+f,'rb').read() for f in fs)).hexdigest()[:8]
+V=h8('site.css','sparkle.js','app.js','data.js')
+
+# ---------- pages ----------
+WORKS=['paintings','prints','sketchbook','misc']
+STATIC=['home','statement','exhibitions','contact','privacy','terms']+WORKS
+def esc(x): return html.escape(x,quote=True)
+def L(p,k,lang): return (lang=='en' and p.get(k+'_en')) or p.get(k)
+def path_of(page,lang,id=None):
+    pre='et/' if lang=='et' else ''
+    if page=='work': return pre+'work/%s/'%id
+    return pre+('' if page=='home' else page+'/')
+def base_of(page,lang,id=None):
+    return '../'*len([x for x in path_of(page,lang,id).split('/') if x])
+def meta_of(page,lang,id=None):
+    T=T_[lang]
+    if page=='work':
+        p=next(i for i in items if i['id']==id); nn=L(p,'note',lang) or ''
+        title=L(p,'title',lang)+' – '+NAME
+        d=L(p,'title',lang)+' – '+', '.join(x for x in [L(p,'medium',lang),L(p,'size',lang),p.get('year')] if x)+'. '+((re.sub(r'\s+\S*$','',nn.split('\n')[0][:110])+'…') if nn else '')
+        return title,d
+    if page=='home': return NAME+(' – Maali- ja trükikunstnik' if lang=='et' else ' – Painter and printmaker'),DESC[lang]
+    key={'statement':'nav_statement','exhibitions':'nav_exh','contact':'nav_contact','privacy':'priv_h','terms':'terms_h'}.get(page,page)
+    return T[key]+' – '+NAME,DESC[lang]
+def render(page,lang,id=None):
+    base=base_of(page,lang,id); title,desc=meta_of(page,lang,id)
+    canon=SITE_URL+'/'+path_of(page,lang,id)
+    alt={l:SITE_URL+'/'+path_of(page,l,id) for l in ('en','et')}
+    img=SITE_URL+'/assets/img/hero.jpg'
+    if page=='work':
+        p=next(i for i in items if i['id']==id); img=SITE_URL+'/assets/img/%s.jpg'%p['imgs'][0]
+    ld={"@context":"https://schema.org","@type":"Person","name":NAME,"jobTitle":"Painter and printmaker","description":DESC['en'],"nationality":"Estonian","url":SITE_URL+'/',"knowsLanguage":["et","en"],"sameAs":["https://www.instagram.com/mariannrebane.art","https://www.tiktok.com/@mariannrebane.art"]}
+    lds=[ld]
+    if page=='work':
+        lds.append({"@context":"https://schema.org","@type":"VisualArtwork","name":L(p,'title',lang),"creator":{"@type":"Person","name":NAME},"artform":"Print" if p['cat']=='prints' else "Painting","dateCreated":p.get('year',''),"image":img,"url":canon,"description":(L(p,'note',lang) or '').split('\n')[0]})
+    noindex = page in ('sketchbook','misc') and not any(i['cat']==page for i in items)
+    h='<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'%lang
+    h+='<title>%s</title>\n<meta name="description" content="%s">\n<meta name="author" content="%s">\n'%(esc(title),esc(desc),NAME)
+    if noindex: h+='<meta name="robots" content="noindex">\n'
+    h+='<link rel="canonical" href="%s">\n<link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="et" href="%s"><link rel="alternate" hreflang="x-default" href="%s">\n'%(canon,alt['en'],alt['et'],alt['en'])
+    h+='<meta property="og:type" content="website"><meta property="og:site_name" content="%s">\n<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s">\n'%(NAME,esc(title),esc(desc),canon,img)
+    h+='<meta property="og:locale" content="%s"><meta property="og:locale:alternate" content="%s">\n'%(('et_EE','en_GB') if lang=='et' else ('en_GB','et_EE'))
+    h+='<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">\n<meta name="theme-color" content="#2a1650">\n'%(esc(title),esc(desc),img)
+    h+='<link rel="icon" type="image/png" href="%sassets/favicon.png"><link rel="apple-touch-icon" href="%sassets/apple-touch-icon.png">\n'%(base,base)
+    for l_ in lds: h+='<script type="application/ld+json">%s</script>\n'%json.dumps(l_,ensure_ascii=False)
+    h+='<script>document.documentElement.classList.add("js-loading");setTimeout(function(){document.documentElement.classList.remove("js-loading")},6000);</script>\n'
+    h+='<link rel="stylesheet" href="%sassets/site.css?v=%s">\n</head>\n<body>'%(base,V)
+    b=body
+    def lk(m):
+        pg=m.group(1); return 'href="%s"'%((base+('et/' if lang=='et' else '')+('' if pg=='home' else pg+'/')) or './')
+    b=re.sub(r'href="#([a-z]+)"',lk,b)
+    b=b.replace('@@6@@',base+'assets/img/hero.jpg').replace('@@7@@',base+'assets/img/statement.jpg')
+    assert '@@' not in b
+    b=b.replace('<html','<html')
+    pg_js=json.dumps({"page":page,"lang":lang,"base":base,**({"id":id} if id else {})})
+    h+=b+'<script>window.PAGE=%s;</script>\n<script src="%sassets/sparkle.js?v=%s"></script>\n<script src="%sassets/data.js?v=%s"></script>\n<script src="%sassets/app.js?v=%s"></script>\n</body>\n</html>\n'%(pg_js,base,V,base,V,base,V)
+    return h
+pages=[]
+for lang in ('en','et'):
+    for pg in STATIC: pages.append((pg,lang,None))
+    for it in items: pages.append(('work',lang,it['id']))
+for pg,lang,id in pages:
+    d=OUT+'/'+path_of(pg,lang,id); os.makedirs(d,exist_ok=True)
+    open(d+'index.html','w',encoding='utf8').write(render(pg,lang,id))
+# sitemap, robots, 404
+urls=[]
+for pg in STATIC+[('work',i['id']) for i in items]:
+    if isinstance(pg,tuple): kind,id=pg
+    else:
+        kind,id=pg,None
+        if pg in ('sketchbook','misc') and not any(i['cat']==pg for i in items): continue
+    e=SITE_URL+'/'+path_of(kind,'en',id); z=SITE_URL+'/'+path_of(kind,'et',id)
+    for loc in (e,z): urls.append('<url><loc>%s</loc><xhtml:link rel="alternate" hreflang="en" href="%s"/><xhtml:link rel="alternate" hreflang="et" href="%s"/></url>'%(loc,e,z))
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n')
+open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n'%SITE_URL)
+open(OUT+'/.nojekyll','w').write('')
+f404=open('/home/claude/mariannrebane-art/404.html',encoding='utf8').read()
+f404=re.sub(r'href="/mariannrebane-art/"','href="%s"'%SITE_PATH,f404)
+open(OUT+'/404.html','w',encoding='utf8').write(f404)
+print(len(pages),'pages; version',V)
