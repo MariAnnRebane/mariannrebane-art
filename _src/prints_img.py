@@ -1,40 +1,45 @@
-import numpy as np, os
-from PIL import Image, ImageOps, ImageFilter, ImageDraw
+import numpy as np
+from PIL import Image, ImageOps, ImageFilter
+from scipy import ndimage as ndi
 import images as I
 U='/mnt/user-data/uploads/'
-PAPER=(244,241,236)
-def uniform(path, circle=True, pad=0.045):
-    im=ImageOps.exif_transpose(Image.open(path)).convert('RGB'); W,H=im.size; s=max(W,H)/600
-    sm=np.asarray(im.resize((round(W/s),round(H/s)),Image.BILINEAR).convert('L')).astype(float)
-    b=np.concatenate([sm[:6].ravel(),sm[-6:].ravel(),sm[:,:6].ravel(),sm[:,-6:].ravel()]); paper=np.median(b)
-    m=(np.abs(sm-paper)>35).astype(np.uint8)*255
-    m=np.asarray(Image.fromarray(m).filter(ImageFilter.MinFilter(7)))>0
-    ys,xs=np.where(m); x0,x1,y0,y1=[v*s for v in (xs.min()-3,xs.max()+3,ys.min()-3,ys.max()+3)]
-    # level paper colour to PAPER (per channel, from border median of full-res)
-    a=np.asarray(im).astype(float)
-    bb=np.concatenate([a[:12].reshape(-1,3),a[-12:].reshape(-1,3),a[:,:12].reshape(-1,3),a[:,-12:].reshape(-1,3)]); pc=np.median(bb,axis=0)
-    a=np.clip(a*(np.array(PAPER)/pc),0,255)
-    # mask
-    K=4; mk=Image.new('L',(W*K//2,H*K//2),0); d=ImageDraw.Draw(mk); r=K/2
-    e=1.02 if circle else 1.006
-    cx,cy=(x0+x1)/2,(y0+y1)/2; w=(x1-x0)*e; h=(y1-y0)*e
-    box=[(cx-w/2)*r,(cy-h/2)*r,(cx+w/2)*r,(cy+h/2)*r]
-    (d.ellipse if circle else d.rectangle)(box,fill=255)
-    mk=mk.resize((W,H),Image.LANCZOS); mm=np.asarray(mk).astype(float)[...,None]/255
-    out=a*mm+np.array(PAPER)*(1-mm)
+PAPER=np.array([244,241,236],float)
+def uniform(path, side=0.08, top=0.08, bottom=0.2):
+    im=ImageOps.exif_transpose(Image.open(path)).convert('RGB'); W,H=im.size; s=max(W,H)/700
+    sm=im.resize((round(W/s),round(H/s)),Image.BILINEAR); a=np.asarray(sm).astype(float); g=a.mean(2)
+    b=np.concatenate([g[:6].ravel(),g[-6:].ravel(),g[:,:6].ravel(),g[:,-6:].ravel()]); paper=np.median(b)
+    pm=ndi.binary_opening(np.abs(g-paper)>38,iterations=3)
+    lab,n=ndi.label(pm); sizes=ndi.sum(pm,lab,range(1,n+1)); pm=lab==(1+int(np.argmax(sizes)))
+    ys,xs=np.where(pm); x0,x1,y0,y1=xs.min(),xs.max(),ys.min(),ys.max()
+    valid=~ndi.binary_dilation(pm,iterations=14)
+    ill=np.zeros_like(a)
+    for c in range(3):
+        v=ndi.maximum_filter(a[...,c],size=9)*valid
+        ill[...,c]=ndi.gaussian_filter(v,25)/np.maximum(ndi.gaussian_filter(valid.astype(float),25),1e-3)
+    ill=np.maximum(ill,60)
+    # upsample illumination to full res
+    ill_full=np.stack([np.asarray(Image.fromarray(ill[...,c].astype(np.float32),mode='F').resize((W,H),Image.BILINEAR)) for c in range(3)],-1)
+    orig=np.asarray(im).astype(float)
+    pcol=np.median(np.stack([a[...,c][valid] for c in range(3)],-1),axis=0)
+    inside=np.clip(orig*(PAPER/pcol),0,255)
+    flat=np.clip(orig/ill_full*PAPER,0,255)
+    L=flat.mean(2,keepdims=True); k=np.clip((L-PAPER.mean()+14)/10,0,1)
+    flat=flat*(1-k)+PAPER*k
+    pmf=ndi.gaussian_filter(ndi.binary_dilation(pm,iterations=6).astype(np.float32),4)
+    pmf=np.asarray(Image.fromarray(pmf,mode='F').resize((W,H),Image.BILINEAR))[...,None]
+    out=inside*pmf+flat*(1-pmf)
+    pw,ph=(x1-x0)*s,(y1-y0)*s; cx0,cy0=x0*s,y0*s
+    box=(cx0-side*pw,cy0-top*ph,cx0+pw+side*pw,cy0+ph+bottom*ph)
     res=Image.fromarray(out.astype(np.uint8))
-    if circle: w=h=max(w,h)
-    w*=1+2*pad; h*=1+2*pad
-    return res.crop(tuple(round(v) for v in (max(0,cx-w/2),max(0,cy-h/2),min(W,cx+w/2),min(H,cy+h/2))))
-SPEC={'haldjas-1':('969baa2a-image.jpg',1),'haldjas-2':('ca892e61-image.jpg',1),'draakon-1':('1bc7ad9b-image.jpg',1),
- 'harilik-paevakoer-1':('d8c5084e-image.jpg',1),'unenagudes-1':('1a126c29-image.jpg',1),
- 'kuma-1':('0d706e14-image.jpg',0),'kuma-2':('d77da9b8-image.jpg',0),
- 'iirise-oitsemine-1':('d3b43ded-image.jpg',1),'iirise-oitsemine-2':('6f59d609-image.jpg',1),'iirise-oitsemine-3':('cb3f5c81-image.jpg',1),
- 'iirise-oitsemine-4':('68614e36-image.jpg',1),'iirise-oitsemine-5':('cbef5b3b-image.jpg',1)}
+    # pad canvas with PAPER if box leaves image
+    bx=[round(v) for v in box]; cv=Image.new('RGB',(bx[2]-bx[0],bx[3]-bx[1]),tuple(int(v) for v in PAPER))
+    cv.paste(res,(-bx[0],-bx[1])); return cv
+SPEC=['haldjas-1:969baa2a','haldjas-2:ca892e61','draakon-1:1bc7ad9b','harilik-paevakoer-1:d8c5084e','unenagudes-1:1a126c29','kuma-1:0d706e14','kuma-2:d77da9b8',
+ 'iirise-oitsemine-1:d3b43ded','iirise-oitsemine-2:6f59d609','iirise-oitsemine-3:cb3f5c81','iirise-oitsemine-4:68614e36','iirise-oitsemine-5:cbef5b3b']
 if __name__=='__main__':
     ims=[]
-    for nm,(f,c) in SPEC.items():
-        im=uniform(U+f,bool(c),0.045 if c else 0.03); I.both(im,nm); ims.append(im.resize((360,round(360*im.height/im.width))))
+    for sp in SPEC:
+        nm,f=sp.split(':'); im=uniform(U+f+'-image.jpg'); I.both(im,nm); ims.append(im.resize((360,round(360*im.height/im.width))))
     H=max(i.height for i in ims); sheet=Image.new('RGB',(360*6,H*2),(150,150,150))
     for k,t in enumerate(ims): sheet.paste(t,((k%6)*360,(k//6)*H))
-    sheet.save('/home/claude/sheet_prints2.png')
+    sheet.save('/home/claude/sheet_prints3.png')
