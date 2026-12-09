@@ -16,7 +16,7 @@ sp0=t.index('<script>\n// Sparkle')+len('<script>\n'); sparkle=t[sp0:t.index('</
 ap0=t.index('<script>\n// ---- EDIT HERE')+len('<script>\n'); app=t[ap0:t.index('</script>',ap0)]
 
 # ---------- CSS ----------
-css=css.replace('(hover:hover) and (pointer:fine)','(any-hover:hover) and (any-pointer:fine)')
+css=css.replace('(hover:hover) and (pointer:fine)','(min-width:761px)').replace('(any-hover:hover) and (any-pointer:fine)','(min-width:761px)')
 css=css.replace('@@2@@','fox.png')
 for n,f in ((3,'quicksand'),(4,'imfell'),(5,'emily-austin')): css=css.replace('@@%d@@'%n,'fonts/%s.woff'%f)
 assert '@@' not in css, re.findall(r'.{30}@@\d+@@',css)
@@ -85,7 +85,7 @@ app=sub1('big = bigSide(),','big = bigSide(it.cat),',app)
 app=app.replace('var BIG = null;','var BIG = null;')
 css+='''
 .soldtag{display:table!important;margin:.45rem auto 0!important;white-space:nowrap}
-.hero .m1{top:122%!important}.hero .m2{top:138%!important}.hero .m3{top:128%!important}.hero .m4{top:144%!important}.hero .m5{top:124%!important}.hero .m6{top:140%!important}
+.hero .m1{left:-5%!important;top:8%!important}.hero .m2{left:16%!important;top:-14%!important}.hero .m3{left:50%!important;top:-16%!important}.hero .m4{left:82%!important;top:-8%!important}.hero .m5{left:104%!important;top:28%!important}.hero .m6{left:98%!important;top:76%!important}
 .detail > *{min-width:0}
 .thumbs{display:flex!important;flex-wrap:wrap!important;gap:.5rem!important}
 .cap{font-size:.92rem;color:var(--muted);margin:.6rem 0 0;font-style:italic}
@@ -94,7 +94,7 @@ css+='''
 .view > section:first-child{padding-top:.4rem!important}
 .work .thumb.paper img{object-fit:contain!important;background:#f4f1ec}
 @media (min-width:761px){
-.hero{align-items:flex-start!important;min-height:min(100svh,820px)!important;padding-top:calc(6rem + clamp(1.5rem,6svh,4rem))!important;padding-bottom:3.5rem!important}
+.hero{align-items:flex-start!important;min-height:min(100svh,820px)!important;padding-top:calc(6rem + clamp(1.5rem,6svh,4rem))!important;padding-bottom:calc(3.5rem + 2cm)!important}
 .hero .copy{max-width:min(40rem,calc(52vw - 2rem))!important}
 .hero h1{font-size:clamp(2.2rem,min(5.4vw,10svh),4.6rem)!important;margin-bottom:.8rem!important}
 .hero h1 .shine{font-size:1.6em!important}
