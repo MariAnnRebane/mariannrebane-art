@@ -86,6 +86,7 @@ app=sub1('big = bigSide(),','big = bigSide(it.cat),',app)
 app=app.replace('var BIG = null;','var BIG = null;')
 css+='''
 @media (min-width:761px){#feat-grid{margin-top:0}section:has(>#feat-grid)>h2{text-align:center}}
+section:has(>#feat-grid)>h2{text-align:center}
 
 .work .thumb img.ghost{display:none}
 @media (min-width:761px){
