@@ -92,5 +92,9 @@ for i in out:
     i['imgs']=i['imgs']+ADD.get(i['id'],[])
     caps={n:{'et':EX[n][0],'en':EX[n][1]} for n in i['imgs'] if n in EX}
     if caps: i['caps']=caps
+import re as _re
+for _i in out:
+    for _k in ('title','title_en'):
+        if _i.get(_k): _i[_k]=_re.sub(r'(?<=\w)-(?=\w)','\u2060-\u2060',_i[_k])   # keep hyphenated words (Fortune-Teller) on one line
 json.dump(out,open('src/works.json','w'),ensure_ascii=False,indent=1)
 print([ (i['id'],i['cat']) for i in out])

@@ -3,7 +3,7 @@ var ITEMS = [
   "id": "inner-alchemy",
   "cat": "paintings",
   "title": "Sisemine alkeemia (Tulevikuvaataja mälestused)",
-  "title_en": "Inner Alchemy (The Diary of a Fortune-Teller)",
+  "title_en": "Inner Alchemy (The Diary of a Fortune⁠-⁠Teller)",
   "medium": "Õli lõuendil",
   "medium_en": "Oil on canvas",
   "size": "160 × 120 cm",
