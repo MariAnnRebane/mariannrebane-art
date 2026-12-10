@@ -227,6 +227,6 @@ open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<url
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n'%SITE_URL)
 open(OUT+'/.nojekyll','w').write('')
 f404=open('/home/claude/mariannrebane-art/404.html',encoding='utf8').read()
-f404=re.sub(r'href="/mariannrebane-art/"','href="%s"'%SITE_PATH,f404)
+f404=f404.replace('/mariannrebane-art/',SITE_PATH)
 open(OUT+'/404.html','w',encoding='utf8').write(f404)
 print(len(pages),'pages; version',V)

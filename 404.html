@@ -29,5 +29,42 @@ a.btn:hover{background:#ffd77a}
   <p class="et">Seda lehte ei leitud, aga maalid ootavad sind.</p>
   <a class="btn" href="/mariannrebane-art/">Back to the home page / Avalehele</a>
 </main>
+<script>
+// Old Wix address -> matching page on the new site (best effort; a static host cannot send real 301 redirects).
+(function(){
+  var BASE="/mariannrebane-art/";
+  function mapOld(path){
+    var p; try{p=decodeURIComponent(path)}catch(e){p=path}
+    if(p.indexOf(BASE)===0)p=p.slice(BASE.length); else p=p.replace(/^\//,"");
+    p=p.toLowerCase().replace(/\/+$/,"").replace(/\/index\.html$/,"");
+    var et=true; if(/^en(\/|$)/.test(p)){et=false;p=p.replace(/^en\/?/,"");} else if(/^et(\/|$)/.test(p)){p=p.replace(/^et\/?/,"");}
+    var T={"kunstnikupositsioon":"statement","teosed":"paintings","maalid":"paintings","visandiraamat":"paintings","trükk":"prints","trykk":"prints","pood":"prints","varia":"misc","general-9":"exhibitions","projects":"exhibitions","kontakt":"contact","terms-and-co":"terms"};
+    var out=null,m;
+    if(p===""){out=""}
+    else if(T[p]){out=T[p]+"/"}
+    else if(/^projects\//.test(p)){out="exhibitions/"}
+    else if(m=p.match(/^(maalid|teosed|trükk|varia)\//)){out=T[m[1]]+"/"}
+    else if(m=p.match(/^product-page\/(.+)$/)){
+      var s=m[1],id=null;
+      if(/haldjas/.test(s))id="haldjas";
+      else if(/draakon/.test(s))id="draakon";
+      else if(/päevakoer/.test(s))id="harilik-paevakoer";
+      else if(/^kuma-/.test(s))id="kuma";
+      else if(/unenägudes/.test(s))id="unenagudes";
+      else if(/^iirise-õitsemine-v-/.test(s))id="iirise-oitsemine-5";
+      else if(/^iirise-õitsemine-iv-/.test(s))id="iirise-oitsemine-4";
+      else if(/^copy-of-blooming-of-an-iris-ii/.test(s))id="iirise-oitsemine-3";
+      else if(/^blooming-of-an-iris-ii-/.test(s))id="iirise-oitsemine-2";
+      else if(/^i-limited/.test(s))id="iirise-oitsemine-1";
+      if(id)out="work/"+id+"/"; else if(/tellimus|commission/.test(s))out="contact/"; else out="prints/";
+    }
+    if(out===null)return null;
+    return BASE+(et?"et/":"")+out;
+  }
+  window.__mapOld=mapOld;
+  var t=mapOld(window.__TEST_PATH||location.pathname);
+  if(t&&!window.__TEST_PATH)location.replace(t+location.hash);
+})();
+</script>
 </body>
 </html>
