@@ -25,6 +25,7 @@ def sub1(a,b,txt):
     assert txt.count(a)==1,(txt.count(a),a[:70]); return txt.replace(a,b)
 s=app.index('// ---- EDIT HERE'); e=app.index('var EXH = {'); app=app[:s]+app[e:]
 app=sub1('facts.appendChild(el("dt", "", tr(r[0])));','facts.appendChild(el("dt", "", (r[0] === "medium" && p.loc) ? (LANG === "et" ? "Tehnika, asukoht" : "Technique, location") : tr(r[0])));',app)
+app=sub1('    var idx = ITEMS.findIndex(function (p) { return p.id === h; });','    if (h === "signup") { setTimeout(function () { var s = $("signup"); if (s) s.scrollIntoView({ behavior: "smooth", block: "center" }); }, 500); }\n    var idx = ITEMS.findIndex(function (p) { return p.id === h; });',app)
 app=sub1('var LANG = "en", NAME = "Mari Ann Rebane";','var P = window.PAGE || { page: "home", lang: "en", base: "" }, LANG = P.lang, NAME = "Mari Ann Rebane", BASE = P.base || "";',app)
 app=sub1('  function $(id) { return document.getElementById(id); }','''  function $(id) { return document.getElementById(id); }
   function pre(l) { return l === "et" ? "et/" : ""; }
@@ -209,6 +210,11 @@ def render_thanks(lang):
     return h
 for lang in ('en','et'):
     d=OUT+'/'+path_of('thanks',lang); os.makedirs(d,exist_ok=True); open(d+'index.html','w',encoding='utf8').write(render_thanks(lang))
+for _l,_p in (('en','subscribe/'),('et','et/subscribe/')):
+    _t=('../' if _l=='en' else '../../')+('' if _l=='en' else 'et/')
+    _u=SITE_URL+'/'+('et/' if _l=='et' else '')+'#signup'
+    os.makedirs(OUT+'/'+_p,exist_ok=True)
+    open(OUT+'/'+_p+'index.html','w',encoding='utf8').write('<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mari Ann Rebane</title><meta http-equiv="refresh" content="0;url=%s"><link rel="canonical" href="%s"><script>location.replace(%r)</script></head><body></body></html>'%(_l,_u,_u,_u))
 pages=[]
 for lang in ('en','et'):
     for pg in STATIC: pages.append((pg,lang,None))

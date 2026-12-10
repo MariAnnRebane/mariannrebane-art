@@ -106,6 +106,7 @@ var T = {
       var sm = $("signup-msg"); sm.setAttribute("data-i", sk); sm.textContent = tr(sk);
       setTimeout(function () { $("signup").scrollIntoView({ behavior: "smooth", block: "center" }); }, 400);
     }
+    if (h === "signup") { setTimeout(function () { var s = $("signup"); if (s) s.scrollIntoView({ behavior: "smooth", block: "center" }); }, 500); }
     var idx = ITEMS.findIndex(function (p) { return p.id === h; });
     var page = idx >= 0 ? "painting" : (PAGES.indexOf(h) >= 0 ? h : "home");
     var view = (WORKS.indexOf(page) >= 0) ? "works" : page;
