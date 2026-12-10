@@ -91,6 +91,9 @@ out=paint+_rest[:0]+book[:0]
 out=paint+book+_ro+_rest
 for i in new+items:
     pass
+MED={'goddess-inner-seas':("Õli lõuendil","Oil on canvas"),'let-me-be-like-water':("Akrüül, õli ja india tušš lõuendil","Acrylic, oil and India ink on canvas")}
+for i in out:
+    if i['id'] in MED: i['medium'],i['medium_en']=MED[i['id']]
 TXI=json.load(open('src/textimgs.json'))
 for i in out:
     if i['id'] in TXI: i['textimg']=TXI[i['id']]

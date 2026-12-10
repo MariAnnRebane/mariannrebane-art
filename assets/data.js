@@ -504,6 +504,8 @@ var ITEMS = [
    "goddess-inner-seas-1",
    "x-ex-goddess"
   ],
+  "medium": "Õli lõuendil",
+  "medium_en": "Oil on canvas",
   "textimg": {
    "et": [
     "goddess-inner-seas-txt-et-1"
@@ -536,6 +538,8 @@ var ITEMS = [
   "imgs": [
    "let-me-be-like-water-1"
   ],
+  "medium": "Akrüül, õli ja india tušš lõuendil",
+  "medium_en": "Acrylic, oil and India ink on canvas",
   "textimg": {
    "et": [
     "let-me-be-like-water-txt-et-1"
