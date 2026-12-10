@@ -659,7 +659,6 @@ var ITEMS = [
   ],
   "medium": "Akrüül, õlivärv, õlipastell lõuendil",
   "medium_en": "Acrylic, oil paint and oil pastel on canvas",
-  "status": "sold",
   "caps": {
    "x-ex-arkamine": {
     "et": "Näitusevaade",
