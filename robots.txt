@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mariannrebane.github.io/mariannrebane-art/sitemap.xml
+Sitemap: https://www.mariannrebane.com/sitemap.xml

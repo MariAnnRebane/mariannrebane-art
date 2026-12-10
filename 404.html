@@ -27,12 +27,12 @@ a.btn:hover{background:#ffd77a}
   <h1>This page has wandered off</h1>
   <p>The page you were looking for doesn’t exist, but the paintings are waiting.</p>
   <p class="et">Seda lehte ei leitud, aga maalid ootavad sind.</p>
-  <a class="btn" href="/mariannrebane-art/">Back to the home page / Avalehele</a>
+  <a class="btn" href="/">Back to the home page / Avalehele</a>
 </main>
 <script>
 // Old Wix address -> matching page on the new site (best effort; a static host cannot send real 301 redirects).
 (function(){
-  var BASE="/mariannrebane-art/";
+  var BASE="/";
   function mapOld(path){
     var p; try{p=decodeURIComponent(path)}catch(e){p=path}
     if(p.indexOf(BASE)===0)p=p.slice(BASE.length); else p=p.replace(/^\//,"");

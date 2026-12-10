@@ -226,6 +226,7 @@ for pg in STATIC+[('work',i['id']) for i in items]:
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n'%SITE_URL)
 open(OUT+'/.nojekyll','w').write('')
+if SITE_PATH=='/': open(OUT+'/CNAME','w').write(SITE_URL.split('://',1)[1]+'\n')
 f404=open('/home/claude/mariannrebane-art/404.html',encoding='utf8').read()
 f404=f404.replace('/mariannrebane-art/',SITE_PATH)
 open(OUT+'/404.html','w',encoding='utf8').write(f404)
