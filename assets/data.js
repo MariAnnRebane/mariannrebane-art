@@ -201,7 +201,9 @@ var ITEMS = [
   "note": "Väiksena oli meil naabritüdrukuga maakodu rannas oma salapaik. Kaunistasime seda leitud aaretega ja mängisime seal niisama. Pehme rannaliiv oli meie lõputu lõuend, kuhu joonistasime oma fantaasiamaailmu. Nii lihtsalt saime luua endile täiesti erilise koha, mis siiani on helgelt hinges meeles.",
   "cls": "t1",
   "imgs": [
-   "sand-drawing-1"
+   "sand-drawing-1",
+   "x-ex-sand-2",
+   "x-ex-sand-1"
   ],
   "note_en": "When we were little, my neighbour and I had our own secret spot on the beach at our country house. We decorated it with treasures we found and just played there. The soft beach sand was our endless canvas where we drew our fantasy worlds. So easily, we created a truly special place for ourselves, one that I still fondly hold in my heart today.",
   "textimg": {
@@ -211,6 +213,16 @@ var ITEMS = [
    "en": [
     "sand-drawing-txt-en-1"
    ]
+  },
+  "caps": {
+   "x-ex-sand-2": {
+    "et": "Näitusevaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-sand-1": {
+    "et": "Näitusel",
+    "en": "At the exhibition"
+   }
   }
  },
  {
@@ -226,8 +238,25 @@ var ITEMS = [
   "note_en": "Made for the TIF mini exhibition “Playful Patterns” at the Tartu Illustration Festival, 2026.",
   "cls": "t4",
   "imgs": [
-   "mermaid-tif-1"
-  ]
+   "mermaid-tif-1",
+   "x-ex-tif-1",
+   "x-ex-tif-2",
+   "x-ex-tif-3"
+  ],
+  "caps": {
+   "x-ex-tif-1": {
+    "et": "Näitusevaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-tif-2": {
+    "et": "Tartu illustratsioonifestival 2026",
+    "en": "Tartu Illustration Festival 2026"
+   },
+   "x-ex-tif-3": {
+    "et": "Tartu illustratsioonifestival 2026",
+    "en": "Tartu Illustration Festival 2026"
+   }
+  }
  },
  {
   "id": "bookmarks",
