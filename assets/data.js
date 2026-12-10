@@ -12,7 +12,9 @@ var ITEMS = [
   "note_en": "The work depicts the artist's interpretation of a party within, taking place in an intimate, warm, and mystical dimension, where time loses its linear form and becomes layered. The central axis, transformer, and purifier of the painting is fire, which carries the potential for both death and rebirth. In this realm, reflection is not merely a doubling of the present moment, but a portal into the future: we see a fortune-teller looking at their future self, whose memories show the road ahead.\n\nThe painting functions simultaneously as a self-portrait and an open experiential space, placing the viewer in the position of the artist. In doing so, the boundaries between creator and viewer blur, and the work becomes a shared, living inner ritual.",
   "cls": "t1",
   "imgs": [
-   "inner-alchemy-1"
+   "inner-alchemy-1",
+   "x-ex-alchemy-1",
+   "x-ex-alchemy-2"
   ],
   "textimg": {
    "et": [
@@ -21,6 +23,16 @@ var ITEMS = [
    "en": [
     "inner-alchemy-txt-en-1"
    ]
+  },
+  "caps": {
+   "x-ex-alchemy-1": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-alchemy-2": {
+    "et": "Näitusel",
+    "en": "At the exhibition"
+   }
   }
  },
  {
@@ -37,7 +49,8 @@ var ITEMS = [
   "cls": "t2",
   "imgs": [
    "luigeratsanik-1",
-   "luigeratsanik-2"
+   "luigeratsanik-2",
+   "x-ex-swan"
   ],
   "textimg": {
    "et": [
@@ -48,6 +61,12 @@ var ITEMS = [
     "luigeratsanik-txt-en-1",
     "luigeratsanik-txt-en-2"
    ]
+  },
+  "caps": {
+   "x-ex-swan": {
+    "et": "Väljapanekul",
+    "en": "On display"
+   }
   }
  },
  {
@@ -63,7 +82,9 @@ var ITEMS = [
   "note_en": "A tiny me sits on a rock at my country home. No matter where life takes me, that rock remains. It stands peacefully on the shore, listening to the lapping of the sea and serving as an anchor for those who need it. It gives me a sense of security and permanence.\n\nFor me, this rock symbolizes my entire connection to the nature of this place. Every grove, stretch of beach, and path within walking distance of my home is a pillar of support. These places are woven with memories of play, discovery, and growth, and will forever remain my sacred home.\n\nIn the painting, the rock is depicted with a softness it doesn't possess in reality. To me, it feels dear and comforting, painted as if viewed through the lens of a memory. The rock itself is built of many airy, almost translucent layers of colour that rest upon one another just like memories. Some moments are clearer, others more blurred, but they are all there, present all at once.",
   "cls": "t3",
   "imgs": [
-   "kivil-istus-1"
+   "kivil-istus-1",
+   "x-ex-kivil-2",
+   "x-ex-kivil-1"
   ],
   "textimg": {
    "et": [
@@ -72,6 +93,16 @@ var ITEMS = [
    "en": [
     "kivil-istus-txt-en-1"
    ]
+  },
+  "caps": {
+   "x-ex-kivil-2": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   },
+   "x-ex-kivil-1": {
+    "et": "Näitusel",
+    "en": "At the exhibition"
+   }
   }
  },
  {
@@ -89,7 +120,8 @@ var ITEMS = [
   "imgs": [
    "mermaid-1",
    "mermaid-2",
-   "x-ex-lillemeri"
+   "x-ex-lillemeri",
+   "x-ex-lillemeri2"
   ],
   "textimg": {
    "et": [
@@ -103,6 +135,10 @@ var ITEMS = [
    "x-ex-lillemeri": {
     "et": "Näituse vaade",
     "en": "Exhibition view"
+   },
+   "x-ex-lillemeri2": {
+    "et": "Näitusel",
+    "en": "At the exhibition"
    }
   }
  },
@@ -119,7 +155,8 @@ var ITEMS = [
   "note_en": "I feel the reflection of a sacred place's essence in various moments, for example in sunbeams on mossy bark, in a specific sequence of chords, in the refreshing touch of water. Noticing this essence is nourished by my inner, portable sanctuary, which lives as a space within my heart. The most effortless way to travel there is through a book. For me, reading has become a ritual that offers healing and profound peace. This painting depicts this inner place where I go when I need to rest, to dream, and to draw strength.",
   "cls": "t5",
   "imgs": [
-   "inner-place-of-rest-1"
+   "inner-place-of-rest-1",
+   "x-ex-rest"
   ],
   "textimg": {
    "et": [
@@ -128,6 +165,12 @@ var ITEMS = [
    "en": [
     "inner-place-of-rest-txt-en-1"
    ]
+  },
+  "caps": {
+   "x-ex-rest": {
+    "et": "Näitusel",
+    "en": "At the exhibition"
+   }
   }
  },
  {
@@ -342,6 +385,49 @@ var ITEMS = [
    "puudutus-1",
    "puudutus-2"
   ]
+ },
+ {
+  "id": "rohemu-seinamaal",
+  "cat": "misc",
+  "title": "Seinamaaling Rohemu Campusele",
+  "title_en": "Mural for Rohemu Campus",
+  "medium": "Seinamaal, Eesti Maaülikool, Kreutzwaldi 1, Tartu",
+  "medium_en": "Mural, Estonian University of Life Sciences, Kreutzwaldi 1, Tartu",
+  "mshort": "Seinamaal",
+  "mshort_en": "Mural",
+  "size": "52 m²",
+  "size_en": "52 m²",
+  "year": "2026",
+  "avail": false,
+  "ask": "Võta ühendust",
+  "ask_en": "Get in touch",
+  "note": "Tegu on üsna suure kompleksiga, kus tegutsevad nii ühiselamu Rohemu Campus kui ka Rohe Hostel. Kuna seal käib inimesi maailma eri paikadest, sündis teos, mille keskmes on Emake Maa.\n\nTa laseb oma juuksed valla, mis voolavad mägede ja ojadena ning hoiavad maakera oma embuses. Seinamaalist õhkuv ühendav energia jääb omakorda hoidma seda paika ja kõiki inimesi, kes sealt läbi astuvad.",
+  "note_en": "The mural is in a fairly large complex that houses both the Rohemu Campus student residence and Rohe Hostel. Because people from all over the world pass through, the work was born with Mother Earth at its heart.\n\nShe lets her hair flow free, running like mountains and streams, and holds the globe in her embrace. The unifying energy radiating from the mural will in turn keep watch over this place and everyone who walks through it.",
+  "cls": "t1",
+  "imgs": [
+   "rohemu-1",
+   "rohemu-2",
+   "rohemu-3",
+   "rohemu-4"
+  ],
+  "caps": {
+   "rohemu-1": {
+    "et": "Valmis seinamaal",
+    "en": "The finished mural"
+   },
+   "rohemu-2": {
+    "et": "Valmis seinamaal",
+    "en": "The finished mural"
+   },
+   "rohemu-3": {
+    "et": "Detail",
+    "en": "Detail"
+   },
+   "rohemu-4": {
+    "et": "Detail",
+    "en": "Detail"
+   }
+  }
  },
  {
   "id": "goddess-inner-seas",

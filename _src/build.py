@@ -171,7 +171,7 @@ def render(page,lang,id=None):
     ld={"@context":"https://schema.org","@type":"Person","name":NAME,"jobTitle":"Painter and printmaker","description":DESC['en'],"nationality":"Estonian","url":SITE_URL+'/',"knowsLanguage":["et","en"],"sameAs":["https://www.instagram.com/mariannrebane.art","https://www.tiktok.com/@mariannrebane.art"]}
     lds=[ld]
     if page=='work':
-        lds.append({"@context":"https://schema.org","@type":"VisualArtwork","name":L(p,'title',lang),"creator":{"@type":"Person","name":NAME},"artform":"Print" if p['cat']=='prints' else ("Mural" if p['id']=='puudutus' else ("Bookmark" if p['id']=='bookmarks' else "Painting")),"dateCreated":p.get('year',''),"image":img,"url":canon,"description":(L(p,'note',lang) or '').split('\n')[0]})
+        lds.append({"@context":"https://schema.org","@type":"VisualArtwork","name":L(p,'title',lang),"creator":{"@type":"Person","name":NAME},"artform":"Print" if p['cat']=='prints' else ("Mural" if p['id'] in ('puudutus','rohemu-seinamaal') else ("Bookmark" if p['id']=='bookmarks' else "Painting")),"dateCreated":p.get('year',''),"image":img,"url":canon,"description":(L(p,'note',lang) or '').split('\n')[0]})
     noindex = page in ('misc',) and not any(i['cat']==page for i in items)
     h='<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'%lang
     h+='<title>%s</title>\n<meta name="description" content="%s">\n<meta name="author" content="%s">\n'%(esc(title),esc(desc),NAME)
