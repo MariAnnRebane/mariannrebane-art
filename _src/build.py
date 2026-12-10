@@ -126,6 +126,11 @@ T_,DESC=M['T'],M['DESC']
 
 # ---------- assets ----------
 os.makedirs(OUT+'/assets/fonts',exist_ok=True)
+css+='''
+.hero h1,.hero h1 .shine{font-family:"IM Fell English",Georgia,serif!important;font-style:normal!important;-webkit-text-stroke:0!important}
+.hero h1{font-size:clamp(2.2rem,min(5vw,9svh),4.2rem)!important;line-height:1.12!important}
+.hero h1 .shine{font-size:1em!important;line-height:inherit!important;padding:0 .05em!important;margin:0!important}
+'''
 open(OUT+'/assets/site.css','w',encoding='utf8').write(css)
 open(OUT+'/assets/sparkle.js','w',encoding='utf8').write(sparkle)
 open(OUT+'/assets/app.js','w',encoding='utf8').write(app)
