@@ -68,10 +68,10 @@ new.append(dict(pa("arkamine","Ärkamine","Awakening",["arkamine-1"],"30 × 60 c
 EX={'x-ex-gallery':("Näituse vaade","Exhibition view"),'x-ex-wall':("Näituse vaade","Exhibition view"),'x-ex-knit':("Näituse vaade","Exhibition view"),'x-ex-crowd':("Näituse avamine","Exhibition opening"),
  'x-proc-print':("Trükkimise protsess","Printmaking process"),'x-proc-light':("Valguse peegeldus","Reflection of light"),'x-proc-shadow':("Varjuga kontrasti visualiseerimine","Visualising contrast with shadow"),
  'x-framed-dragon':("Raamitud trükk","Framed print"),'x-framed-kitten':("Raamitud trükk","Framed print"),'x-table-kitten':("Raamitud trükk","Framed print"),
- 'x-ex-goddess':("Näituse vaade","Exhibition view"),'x-ex-source':("Näituse vaade","Exhibition view"),'x-ex-arkamine':("Näituse vaade","Exhibition view"),'x-easel-arkamine':("Molbertil","On the easel"),'x-easel-veenus':("Molbertil","On the easel"),
+ 'x-ex-goddess':("Näituse vaade","Exhibition view"),'x-ex-lillemeri':("Näituse vaade","Exhibition view"),'x-ex-source':("Näituse vaade","Exhibition view"),'x-ex-arkamine':("Näituse vaade","Exhibition view"),'x-easel-arkamine':("Molbertil","On the easel"),'x-easel-veenus':("Molbertil","On the easel"),
  'divine-feminine-rising-2':("Mockup paberitrükist","Mockup of the paper print")}
 ADD={'iirise-oitsemine-%d'%n:['x-proc-light','x-proc-shadow','x-proc-print','x-ex-gallery','x-ex-wall','x-ex-knit','x-ex-crowd'] for n in range(1,6)}
-ADD.update({'draakon':['x-framed-dragon'],'unenagudes':['x-framed-kitten','x-table-kitten'],'goddess-inner-seas':['x-ex-goddess'],'source-of-creation':['x-ex-source'],'arkamine':['x-ex-arkamine','x-easel-arkamine'],'kullastunud-veenus':['x-easel-veenus']})
+ADD.update({'draakon':['x-framed-dragon'],'unenagudes':['x-framed-kitten','x-table-kitten'],'goddess-inner-seas':['x-ex-goddess'],'source-of-creation':['x-ex-source'],'arkamine':['x-ex-arkamine','x-easel-arkamine'],'kullastunud-veenus':['x-easel-veenus'],'mermaid':['x-ex-lillemeri']})
 ROM=["I","II","III","IV","V"]
 ET_W=["esimene","teine","kolmas","neljas","viimane"]; EN_W=["first","second","third","fourth","final"]
 for n in range(5):

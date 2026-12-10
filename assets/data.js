@@ -88,7 +88,8 @@ var ITEMS = [
   "cls": "t4",
   "imgs": [
    "mermaid-1",
-   "mermaid-2"
+   "mermaid-2",
+   "x-ex-lillemeri"
   ],
   "textimg": {
    "et": [
@@ -97,6 +98,12 @@ var ITEMS = [
    "en": [
     "mermaid-txt-en-1"
    ]
+  },
+  "caps": {
+   "x-ex-lillemeri": {
+    "et": "Näituse vaade",
+    "en": "Exhibition view"
+   }
   }
  },
  {
