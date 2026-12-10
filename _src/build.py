@@ -24,6 +24,7 @@ assert '@@' not in css, re.findall(r'.{30}@@\d+@@',css)
 def sub1(a,b,txt):
     assert txt.count(a)==1,(txt.count(a),a[:70]); return txt.replace(a,b)
 s=app.index('// ---- EDIT HERE'); e=app.index('var EXH = {'); app=app[:s]+app[e:]
+app=sub1('facts.appendChild(el("dt", "", tr(r[0])));','facts.appendChild(el("dt", "", (r[0] === "medium" && p.loc) ? (LANG === "et" ? "Tehnika, asukoht" : "Technique, location") : tr(r[0])));',app)
 app=sub1('var LANG = "en", NAME = "Mari Ann Rebane";','var P = window.PAGE || { page: "home", lang: "en", base: "" }, LANG = P.lang, NAME = "Mari Ann Rebane", BASE = P.base || "";',app)
 app=sub1('  function $(id) { return document.getElementById(id); }','''  function $(id) { return document.getElementById(id); }
   function pre(l) { return l === "et" ? "et/" : ""; }

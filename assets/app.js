@@ -154,7 +154,7 @@ var T = {
       show(0);
       $("d-title").textContent = L(p, "title");
       var facts = $("d-facts"); facts.innerHTML = "";
-      [["medium", L(p, "medium")], ["size", L(p, "size")], ["edition", L(p, "edition")], ["price", L(p, "price")], ["year", p.year], ["avail", p.avail === false ? "" : (L(p, "avail") || tr(p.status === "sold" ? "avail_no" : "avail_yes"))]].forEach(function (r) { if (r[1]) { facts.appendChild(el("dt", "", tr(r[0]))); facts.appendChild(el("dd", "", r[1])); } });
+      [["medium", L(p, "medium")], ["size", L(p, "size")], ["edition", L(p, "edition")], ["price", L(p, "price")], ["year", p.year], ["avail", p.avail === false ? "" : (L(p, "avail") || tr(p.status === "sold" ? "avail_no" : "avail_yes"))]].forEach(function (r) { if (r[1]) { facts.appendChild(el("dt", "", (r[0] === "medium" && p.loc) ? (LANG === "et" ? "Tehnika, asukoht" : "Technique, location") : tr(r[0]))); facts.appendChild(el("dd", "", r[1])); } });
       var nt = L(p, "note"); $("d-note").textContent = nt; $("d-note").className = nt ? "story" : ""; $("d-note").style.display = nt ? "" : "none";
       var ak = $("d-ask"); ak.textContent = p.status === "sold" ? tr("ask_sold") : (L(p, "ask") || tr("ask")); ak.href = "mailto:mari.ann.rebane@hotmail.com?subject=" + encodeURIComponent(tr("enq_subj") + L(p, "title"));
       var pv = $("d-prev"), nx = $("d-next");

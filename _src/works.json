@@ -26,7 +26,7 @@
   },
   "caps": {
    "x-ex-alchemy-1": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-alchemy-2": {
@@ -64,8 +64,8 @@
   },
   "caps": {
    "x-ex-swan": {
-    "et": "Väljapanekul",
-    "en": "On display"
+    "et": "Näitusevaade",
+    "en": "Exhibition view"
    }
   }
  },
@@ -96,7 +96,7 @@
   },
   "caps": {
    "x-ex-kivil-2": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-kivil-1": {
@@ -133,7 +133,7 @@
   },
   "caps": {
    "x-ex-lillemeri": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-lillemeri2": {
@@ -228,6 +228,76 @@
   "imgs": [
    "mermaid-tif-1"
   ]
+ },
+ {
+  "id": "bookmarks",
+  "cat": "misc",
+  "title": "Järjehoidjad",
+  "title_en": "Bookmarks",
+  "medium": "Kvaliteetne trükk pehmel matil laminaadil",
+  "medium_en": "High-quality print on soft matte laminate",
+  "size": "5 × 15 cm",
+  "price": "3 € · kaks 5 €",
+  "price_en": "€3 each · 2 for €5",
+  "avail": "Saadaval",
+  "avail_en": "Available",
+  "ask": "Telli järjehoidjaid",
+  "ask_en": "Order bookmarks",
+  "note": "Kvaliteetselt trükitud järjehoidjad pehmel matil laminaadil: väga vastupidavad ja puudutusele meeldivalt pehmed. Nurgad on ümardatud, et need ei jääks millegi külge kinni ja püsiksid kaua ilusad.\n\nValida on kuue mustri vahel. Üks järjehoidja maksab 3 €, kaks koos 5 €.\n\nTellimiseks kirjuta mulle ja ütle, millised mustrid sulle meeldivad.",
+  "note_en": "Bookmarks printed in high quality on soft matte laminate: very durable and lovely to touch. The corners are rounded so they won't snag on anything and will stay pretty for a long time.\n\nSix designs to choose from. Each bookmark costs €3, or take two for €5.\n\nTo order, write to me and tell me which designs you'd like.",
+  "cls": "t5",
+  "imgs": [
+   "bookmarks-1",
+   "bookmarks-2",
+   "bookmarks-3",
+   "bookmarks-4",
+   "bookmarks-5",
+   "bookmarks-6"
+  ]
+ },
+ {
+  "id": "rohemu-seinamaal",
+  "cat": "misc",
+  "title": "Seinamaaling Rohemu Campusele",
+  "title_en": "Mural for Rohemu Campus",
+  "medium": "Seinamaal, Eesti Maaülikool, Kreutzwaldi 1, Tartu",
+  "medium_en": "Mural, Estonian University of Life Sciences, Kreutzwaldi 1, Tartu",
+  "mshort": "Seinamaal",
+  "mshort_en": "Mural",
+  "loc": true,
+  "size": "52 m²",
+  "size_en": "52 m²",
+  "year": "2026",
+  "avail": false,
+  "ask": "Võta ühendust",
+  "ask_en": "Get in touch",
+  "note": "Tegu on üsna suure kompleksiga, kus tegutsevad nii ühiselamu Rohemu Campus kui ka Rohe Hostel. Kuna seal käib inimesi maailma eri paikadest, sündis teos, mille keskmes on Emake Maa.\n\nTa laseb oma juuksed valla, mis voolavad mägede ja ojadena ning hoiavad maakera oma embuses. Seinamaalist õhkuv ühendav energia jääb omakorda hoidma seda paika ja kõiki inimesi, kes sealt läbi astuvad.",
+  "note_en": "The mural is in a fairly large complex that houses both the Rohemu Campus student residence and Rohe Hostel. Because people from all over the world pass through, the work was born with Mother Earth at its heart.\n\nShe lets her hair flow free, running like mountains and streams, and holds the globe in her embrace. The unifying energy radiating from the mural will in turn keep watch over this place and everyone who walks through it.",
+  "cls": "t1",
+  "imgs": [
+   "rohemu-1",
+   "rohemu-2",
+   "rohemu-3",
+   "rohemu-4"
+  ],
+  "caps": {
+   "rohemu-1": {
+    "et": "Valmis seinamaal",
+    "en": "The finished mural"
+   },
+   "rohemu-2": {
+    "et": "Valmis seinamaal",
+    "en": "The finished mural"
+   },
+   "rohemu-3": {
+    "et": "Detail",
+    "en": "Detail"
+   },
+   "rohemu-4": {
+    "et": "Detail",
+    "en": "Detail"
+   }
+  }
  },
  {
   "id": "haldjas",
@@ -374,6 +444,7 @@
   "medium_en": "Mural, Paavli Illustration Street, Paavli 5, Tallinn",
   "mshort": "Seinamaal",
   "mshort_en": "Mural",
+  "loc": true,
   "year": "2025",
   "avail": false,
   "ask": "Võta ühendust",
@@ -385,49 +456,6 @@
    "puudutus-1",
    "puudutus-2"
   ]
- },
- {
-  "id": "rohemu-seinamaal",
-  "cat": "misc",
-  "title": "Seinamaaling Rohemu Campusele",
-  "title_en": "Mural for Rohemu Campus",
-  "medium": "Seinamaal, Eesti Maaülikool, Kreutzwaldi 1, Tartu",
-  "medium_en": "Mural, Estonian University of Life Sciences, Kreutzwaldi 1, Tartu",
-  "mshort": "Seinamaal",
-  "mshort_en": "Mural",
-  "size": "52 m²",
-  "size_en": "52 m²",
-  "year": "2026",
-  "avail": false,
-  "ask": "Võta ühendust",
-  "ask_en": "Get in touch",
-  "note": "Tegu on üsna suure kompleksiga, kus tegutsevad nii ühiselamu Rohemu Campus kui ka Rohe Hostel. Kuna seal käib inimesi maailma eri paikadest, sündis teos, mille keskmes on Emake Maa.\n\nTa laseb oma juuksed valla, mis voolavad mägede ja ojadena ning hoiavad maakera oma embuses. Seinamaalist õhkuv ühendav energia jääb omakorda hoidma seda paika ja kõiki inimesi, kes sealt läbi astuvad.",
-  "note_en": "The mural is in a fairly large complex that houses both the Rohemu Campus student residence and Rohe Hostel. Because people from all over the world pass through, the work was born with Mother Earth at its heart.\n\nShe lets her hair flow free, running like mountains and streams, and holds the globe in her embrace. The unifying energy radiating from the mural will in turn keep watch over this place and everyone who walks through it.",
-  "cls": "t1",
-  "imgs": [
-   "rohemu-1",
-   "rohemu-2",
-   "rohemu-3",
-   "rohemu-4"
-  ],
-  "caps": {
-   "rohemu-1": {
-    "et": "Valmis seinamaal",
-    "en": "The finished mural"
-   },
-   "rohemu-2": {
-    "et": "Valmis seinamaal",
-    "en": "The finished mural"
-   },
-   "rohemu-3": {
-    "et": "Detail",
-    "en": "Detail"
-   },
-   "rohemu-4": {
-    "et": "Detail",
-    "en": "Detail"
-   }
-  }
  },
  {
   "id": "goddess-inner-seas",
@@ -457,7 +485,7 @@
   },
   "caps": {
    "x-ex-goddess": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    }
   }
@@ -572,7 +600,7 @@
   },
   "caps": {
    "x-ex-source": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    }
   }
@@ -601,7 +629,7 @@
   "status": "sold",
   "caps": {
    "x-ex-arkamine": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-easel-arkamine": {
@@ -653,15 +681,15 @@
     "en": "Printmaking process"
    },
    "x-ex-gallery": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-wall": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-knit": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-crowd": {
@@ -713,15 +741,15 @@
     "en": "Printmaking process"
    },
    "x-ex-gallery": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-wall": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-knit": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-crowd": {
@@ -773,15 +801,15 @@
     "en": "Printmaking process"
    },
    "x-ex-gallery": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-wall": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-knit": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-crowd": {
@@ -833,15 +861,15 @@
     "en": "Printmaking process"
    },
    "x-ex-gallery": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-wall": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-knit": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-crowd": {
@@ -893,15 +921,15 @@
     "en": "Printmaking process"
    },
    "x-ex-gallery": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-wall": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-knit": {
-    "et": "Näituse vaade",
+    "et": "Näitusevaade",
     "en": "Exhibition view"
    },
    "x-ex-crowd": {
@@ -909,31 +937,5 @@
     "en": "Exhibition opening"
    }
   }
- },
- {
-  "id": "bookmarks",
-  "cat": "misc",
-  "title": "Järjehoidjad",
-  "title_en": "Bookmarks",
-  "medium": "Kvaliteetne trükk pehmel matil laminaadil",
-  "medium_en": "High-quality print on soft matte laminate",
-  "size": "5 × 15 cm",
-  "price": "3 € · kaks 5 €",
-  "price_en": "€3 each · 2 for €5",
-  "avail": "Saadaval",
-  "avail_en": "Available",
-  "ask": "Telli järjehoidjaid",
-  "ask_en": "Order bookmarks",
-  "note": "Kvaliteetselt trükitud järjehoidjad pehmel matil laminaadil: väga vastupidavad ja puudutusele meeldivalt pehmed. Nurgad on ümardatud, et need ei jääks millegi külge kinni ja püsiksid kaua ilusad.\n\nValida on kuue mustri vahel. Üks järjehoidja maksab 3 €, kaks koos 5 €.\n\nTellimiseks kirjuta mulle ja ütle, millised mustrid sulle meeldivad.",
-  "note_en": "Bookmarks printed in high quality on soft matte laminate: very durable and lovely to touch. The corners are rounded so they won't snag on anything and will stay pretty for a long time.\n\nSix designs to choose from. Each bookmark costs €3, or take two for €5.\n\nTo order, write to me and tell me which designs you'd like.",
-  "cls": "t5",
-  "imgs": [
-   "bookmarks-1",
-   "bookmarks-2",
-   "bookmarks-3",
-   "bookmarks-4",
-   "bookmarks-5",
-   "bookmarks-6"
-  ]
  }
 ]
