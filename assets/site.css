@@ -583,7 +583,7 @@ section:has(>#feat-grid)>h2{text-align:center}
 .promo{overflow:hidden;margin:0 calc(50% - 50vw) 2rem;background:linear-gradient(100deg,#ff2e9a,#c43cf0 35%,#7a4dff 65%,#ff2e9a);background-size:200% 100%;animation:pbg 9s linear infinite;color:#fff;white-space:nowrap;padding:.45rem 0;font-weight:700;font-size:clamp(.85rem,2.2vw,1.05rem);letter-spacing:.03em;display:block;text-decoration:none;border-top:1px solid #fff;border-bottom:1px solid #fff;box-shadow:0 0 16px 2px rgba(255,255,255,.85),0 0 60px rgba(255,255,255,.6);position:relative;z-index:2}
 .promo span{display:inline-block;padding-right:2.2rem;animation:promo 34s linear infinite}
 .promo b{color:#fff6c2;font-weight:400;padding:0 .9rem}
-html.pg-home .promo-top{display:none}html:not(.pg-home) .promo-in{display:none}html:not(.pg-home) .promo-top{margin-bottom:0}
+html.pg-home .promo-top{display:none}html.pg-home .promo-in{margin-top:-1.5rem;margin-bottom:3rem}html:not(.pg-home) .promo-in{display:none}html:not(.pg-home) .promo-top{margin-bottom:0}
 .note-x{margin:1.2rem 0 1.6rem;padding:1rem 1.2rem;border-left:4px solid var(--accent);background:rgba(184,68,154,.1);border-radius:0 14px 14px 0;max-width:40rem}
 .note-x p{margin:0 0 .7rem;font-style:italic;line-height:1.7;color:var(--ink,inherit)}.note-x p:last-child{margin-bottom:0}.note-x p.bundle{font-weight:700;font-style:normal}
 html[lang=et] .promo .pn,html[lang=en] .promo .pe{display:none}
