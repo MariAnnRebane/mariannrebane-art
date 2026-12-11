@@ -141,7 +141,7 @@ css+='''
 .hero h1 .shine{font-size:1em!important;line-height:inherit!important;padding:0 .05em!important;margin:0!important}
 '''
 css+='''
-.promo{overflow:hidden;margin:0 calc(50% - 50vw) 2rem;background:linear-gradient(100deg,#ff2e9a,#c43cf0 35%,#7a4dff 65%,#ff2e9a);background-size:200% 100%;animation:pbg 9s linear infinite;color:#fff;white-space:nowrap;padding:.45rem 0;font-weight:700;font-size:clamp(.85rem,2.2vw,1.05rem);letter-spacing:.03em;display:block;text-decoration:none;border-top:1px solid #fff;border-bottom:1px solid #fff;box-shadow:0 0 16px 2px rgba(255,255,255,.85),0 0 60px rgba(255,255,255,.6);text-shadow:0 1px 6px rgba(70,0,90,.45);position:relative;z-index:2}
+.promo{overflow:hidden;margin:0 calc(50% - 50vw) 2rem;background:linear-gradient(100deg,#ff2e9a,#c43cf0 35%,#7a4dff 65%,#ff2e9a);background-size:200% 100%;animation:pbg 9s linear infinite;color:#fff;white-space:nowrap;padding:.45rem 0;font-weight:700;font-size:clamp(.85rem,2.2vw,1.05rem);letter-spacing:.03em;display:block;text-decoration:none;border-top:1px solid #fff;border-bottom:1px solid #fff;box-shadow:0 0 16px 2px rgba(255,255,255,.85),0 0 60px rgba(255,255,255,.6);position:relative;z-index:2}
 .promo span{display:inline-block;padding-right:2.2rem;animation:promo 34s linear infinite}
 .promo b{color:#fff6c2;font-weight:400;padding:0 .9rem}
 html.pg-home .promo-top{display:none}html:not(.pg-home) .promo-in{display:none}html:not(.pg-home) .promo-top{margin-bottom:0}
