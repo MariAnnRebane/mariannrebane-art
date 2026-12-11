@@ -26,6 +26,12 @@ def sub1(a,b,txt):
 s=app.index('// ---- EDIT HERE'); e=app.index('var EXH = {'); app=app[:s]+app[e:]
 app=sub1('facts.appendChild(el("dt", "", tr(r[0])));','facts.appendChild(el("dt", "", (r[0] === "medium" && p.loc) ? (LANG === "et" ? "Tehnika, asukoht" : "Technique, location") : tr(r[0])));',app)
 app=sub1('    var idx = ITEMS.findIndex(function (p) { return p.id === h; });','    if (h === "signup") { setTimeout(function () { var s = $("signup"); if (s) s.scrollIntoView({ behavior: "smooth", block: "center" }); }, 500); }\n    var idx = ITEMS.findIndex(function (p) { return p.id === h; });',app)
+def promo(cls): return '<a class="promo '+cls+'" href="#"><span class="pe">'+'🤍 Pühadeaja erihinnad käsitsi tehtud trükistele – kingi maagiat <b>✦</b> 🪽 Originaalmaalid uue hinnaga, küsi pakkumist <b>✦</b> '*6+'</span><span class="pn">'+'🤍 Holiday special offers on handmade prints – gift a little magic <b>✦</b> 🪽 Original paintings have new pricing, write for more info <b>✦</b> '*6+'</span></a>'
+assert body.count('<section><h2 data-i="feat"></h2>')==1 and body.count('  <nav>')==1
+body=body.replace('<section><h2 data-i="feat"></h2>','<section>'+promo('promo-in')+'<h2 data-i="feat"></h2>').replace('  <nav>',promo('promo-top')+'\n  <nav>',1)
+app=sub1('    $("lang").textContent = LANG === "en"','    document.querySelectorAll(".promo").forEach(function (a) { a.href = hrefP("prints"); });\n    $("lang").textContent = LANG === "en"',app)
+app=sub1('$("d-note").textContent = nt;','var parts = nt.split("\\n\\n"), mainp = parts.filter(function (x) { return x.charAt(0) !== "\u00a7"; }), xtra = parts.filter(function (x) { return x.charAt(0) === "\u00a7"; }); $("d-note").textContent = mainp.join("\\n\\n"); var dx = $("d-extra"); dx.innerHTML = ""; xtra.forEach(function (x, k) { var q = el("p", k === 0 && x.indexOf("\u00a7\u00a7") === 0 ? "bundle" : ""); q.textContent = x.replace(/^\u00a7+/, ""); dx.appendChild(q); }); dx.style.display = xtra.length ? "" : "none"; nt = mainp.join("");',app)
+body=body.replace('<p id="d-note"></p>','<p id="d-note"></p><div id="d-extra" class="note-x" style="display:none"></div>')
 app=sub1('var LANG = "en", NAME = "Mari Ann Rebane";','var P = window.PAGE || { page: "home", lang: "en", base: "" }, LANG = P.lang, NAME = "Mari Ann Rebane", BASE = P.base || "";',app)
 app=sub1('  function $(id) { return document.getElementById(id); }','''  function $(id) { return document.getElementById(id); }
   function pre(l) { return l === "et" ? "et/" : ""; }
@@ -134,6 +140,17 @@ css+='''
 .hero h1{font-size:clamp(2.2rem,min(5vw,9svh),4.2rem)!important;line-height:1.12!important}
 .hero h1 .shine{font-size:1em!important;line-height:inherit!important;padding:0 .05em!important;margin:0!important}
 '''
+css+='''
+.promo{overflow:hidden;margin:0 calc(50% - 50vw) 2.5rem;background:linear-gradient(100deg,#ff2e9a,#c43cf0 35%,#7a4dff 65%,#ff2e9a);background-size:200% 100%;animation:pbg 9s linear infinite;color:#fff;white-space:nowrap;padding:1.15rem 0;font-weight:700;font-size:clamp(1.05rem,2.6vw,1.45rem);letter-spacing:.03em;display:block;text-decoration:none;border-top:2px solid #fff;border-bottom:2px solid #fff;box-shadow:0 0 22px 4px rgba(255,255,255,.85),0 0 60px rgba(255,255,255,.6);text-shadow:0 1px 6px rgba(70,0,90,.45);position:relative;z-index:2}
+.promo span{display:inline-block;padding-right:3rem;animation:promo 38s linear infinite}
+.promo b{color:#fff6c2;font-weight:400;padding:0 .9rem}
+html.pg-home .promo-top{display:none}html:not(.pg-home) .promo-in{display:none}html:not(.pg-home) .promo-top{margin-bottom:0}
+.note-x{margin:1.2rem 0 1.6rem;padding:1rem 1.2rem;border-left:4px solid var(--accent);background:rgba(184,68,154,.1);border-radius:0 14px 14px 0;max-width:40rem}
+.note-x p{margin:0 0 .7rem;font-style:italic;line-height:1.7;color:var(--ink,inherit)}.note-x p:last-child{margin-bottom:0}.note-x p.bundle{font-weight:700;font-style:normal}
+html[lang=et] .promo .pn,html[lang=en] .promo .pe{display:none}
+@keyframes promo{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes pbg{from{background-position:0 0}to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.promo span,.promo{animation:none}.promo{white-space:normal;text-align:center;padding:1rem 1.2rem}}
+'''
 open(OUT+'/assets/site.css','w',encoding='utf8').write(css)
 open(OUT+'/assets/sparkle.js','w',encoding='utf8').write(sparkle)
 open(OUT+'/assets/app.js','w',encoding='utf8').write(app)
@@ -176,7 +193,7 @@ def render(page,lang,id=None):
     if page=='work':
         lds.append({"@context":"https://schema.org","@type":"VisualArtwork","name":L(p,'title',lang),"creator":{"@type":"Person","name":NAME},"artform":"Print" if p['cat']=='prints' else ("Mural" if p['id'] in ('puudutus','rohemu-seinamaal') else ("Bookmark" if p['id']=='bookmarks' else "Painting")),"dateCreated":p.get('year',''),"image":img,"url":canon,"description":(L(p,'note',lang) or '').split('\n')[0]})
     noindex = page in ('misc',) and not any(i['cat']==page for i in items)
-    h='<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'%lang
+    h='<!DOCTYPE html>\n<html lang="%s" class="pg-%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'%(lang,page)
     h+='<title>%s</title>\n<meta name="description" content="%s">\n<meta name="author" content="%s">\n'%(esc(title),esc(desc),NAME)
     if noindex: h+='<meta name="robots" content="noindex">\n'
     h+='<link rel="canonical" href="%s">\n<link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="et" href="%s"><link rel="alternate" hreflang="x-default" href="%s">\n'%(canon,alt['en'],alt['et'],alt['en'])

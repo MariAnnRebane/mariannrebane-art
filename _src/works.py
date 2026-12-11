@@ -96,10 +96,10 @@ for i in out:
     if i['id'] in MED: i['medium'],i['medium_en']=MED[i['id']]
 PR={'haldjas':80,'draakon':80,'harilik-paevakoer':80,'kuma':70,'unenagudes':70}
 for n in range(1,6): PR['iirise-oitsemine-%d'%n]=60
-CL_ET="Trükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada."
-CL_EN="The print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance."
-SER_ET="\n\nKogu seeria (I–V) koos: 250 €."
-SER_EN="\n\nThe whole series (I–V) together: €250."
+CL_ET="§Trükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\n§Eestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada."
+CL_EN="§The print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\n§Postage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance."
+SER_ET="\n\n§§Kogu seeria (I–V) koos: 250 €."
+SER_EN="\n\n§§The whole series (I–V) together: €250."
 for i in out:
     if i['id'] in PR:
         i['price']=i['price_en']="%d €"%PR[i['id']] if False else "%d €"%PR[i['id']]

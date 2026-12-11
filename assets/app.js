@@ -156,7 +156,7 @@ var T = {
       $("d-title").textContent = L(p, "title");
       var facts = $("d-facts"); facts.innerHTML = "";
       [["medium", L(p, "medium")], ["size", L(p, "size")], ["edition", L(p, "edition")], ["price", L(p, "price")], ["year", p.year], ["avail", p.avail === false ? "" : (L(p, "avail") || tr(p.status === "sold" ? "avail_no" : "avail_yes"))]].forEach(function (r) { if (r[1]) { facts.appendChild(el("dt", "", (r[0] === "medium" && p.loc) ? (LANG === "et" ? "Tehnika, asukoht" : "Technique, location") : tr(r[0]))); facts.appendChild(el("dd", "", r[1])); } });
-      var nt = L(p, "note"); $("d-note").textContent = nt; $("d-note").className = nt ? "story" : ""; $("d-note").style.display = nt ? "" : "none";
+      var nt = L(p, "note"); var parts = nt.split("\n\n"), mainp = parts.filter(function (x) { return x.charAt(0) !== "§"; }), xtra = parts.filter(function (x) { return x.charAt(0) === "§"; }); $("d-note").textContent = mainp.join("\n\n"); var dx = $("d-extra"); dx.innerHTML = ""; xtra.forEach(function (x, k) { var q = el("p", k === 0 && x.indexOf("§§") === 0 ? "bundle" : ""); q.textContent = x.replace(/^§+/, ""); dx.appendChild(q); }); dx.style.display = xtra.length ? "" : "none"; nt = mainp.join(""); $("d-note").className = nt ? "story" : ""; $("d-note").style.display = nt ? "" : "none";
       var ak = $("d-ask"); ak.textContent = p.status === "sold" ? tr("ask_sold") : (L(p, "ask") || tr("ask")); ak.href = "mailto:mari.ann.rebane@hotmail.com?subject=" + encodeURIComponent(tr("enq_subj") + L(p, "title"));
       var pv = $("d-prev"), nx = $("d-next");
       pv.href = hrefI(prev.id); $("d-back").href = hrefP(p.cat); document.querySelector(".pager a[data-i=all]").href = hrefP(p.cat); pv.textContent = "← " + L(prev, "title"); nx.href = hrefI(next.id); nx.textContent = L(next, "title") + " →";
@@ -184,6 +184,7 @@ var T = {
     var sh = document.createElement("span"); sh.className = "shine"; sh.textContent = lastWord; wrap.appendChild(sh);
     for (var k = 0; k < 6; k++) { var st = document.createElement("span"); st.className = "mstar m" + (k + 1); st.setAttribute("aria-hidden", "true"); st.textContent = k % 2 ? "✧" : "✦"; wrap.appendChild(st); }
     hh.appendChild(wrap);
+    document.querySelectorAll(".promo").forEach(function (a) { a.href = hrefP("prints"); });
     $("lang").textContent = LANG === "en" ? "Eesti keeles" : "English"; $("menu-btn").setAttribute("aria-label", tr("menu")); $("menu-x").setAttribute("aria-label", tr("close")); ["comm-btn1","comm-btn2"].forEach(function (id) { var el = $(id); if (el) el.href = "mailto:mari.ann.rebane@hotmail.com?subject=" + encodeURIComponent(tr("mail_subj")) + "&body=" + encodeURIComponent(tr("mail_body")); });
     route();
   }
