@@ -344,13 +344,15 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "Miniatuurne haldjas kujutab valguse ja varju sümbioosi, mille varjundid on välja toodud monotüüpiaga. Plaadi eri tõmmiste tonaalsusemäng sümboliseerib seda, et nii sisemised hirmud ja kahtlused kui ka rõõmuhetked on kõik maagia osad. Valgus ja pimedus loovad koos ilu, mille haldjas hellalt esile toob.",
-  "note_en": "The miniature fairy depicts a symbiosis of light and shadow, the shades of which are brought out in monotype. The play of tonality in the different prints of the plate symbolizes that both inner fears and doubts, as well as moments of joy, are all parts of magic. Light and darkness together create a beauty that the fairy tenderly brings out.",
+  "note": "Miniatuurne haldjas kujutab valguse ja varju sümbioosi, mille varjundid on välja toodud monotüüpiaga. Plaadi eri tõmmiste tonaalsusemäng sümboliseerib seda, et nii sisemised hirmud ja kahtlused kui ka rõõmuhetked on kõik maagia osad. Valgus ja pimedus loovad koos ilu, mille haldjas hellalt esile toob.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "The miniature fairy depicts a symbiosis of light and shadow, the shades of which are brought out in monotype. The play of tonality in the different prints of the plate symbolizes that both inner fears and doubts, as well as moments of joy, are all parts of magic. Light and darkness together create a beauty that the fairy tenderly brings out.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t2",
   "imgs": [
    "haldjas-1",
    "haldjas-2"
-  ]
+  ],
+  "price": "80 €",
+  "price_en": "€80"
  },
  {
   "id": "draakon",
@@ -368,13 +370,15 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "Fantaasiamaailmast väljunud draakon magab nii õndsalt lillemurul, et tundub justkui päris. Teos ühendab minu mikrobioloogia tausta ja lapsepõlve kujutlusvõime, uurides nähtamatu ja nähtava piiri.",
-  "note_en": "A dragon from a fantasy world sleeps so blissfully on a flower meadow that it seems real. The work combines my microbiology background and childhood imagination, exploring the boundary between the invisible and the visible.",
+  "note": "Fantaasiamaailmast väljunud draakon magab nii õndsalt lillemurul, et tundub justkui päris. Teos ühendab minu mikrobioloogia tausta ja lapsepõlve kujutlusvõime, uurides nähtamatu ja nähtava piiri.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "A dragon from a fantasy world sleeps so blissfully on a flower meadow that it seems real. The work combines my microbiology background and childhood imagination, exploring the boundary between the invisible and the visible.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t3",
   "imgs": [
    "draakon-1",
    "x-framed-dragon"
   ],
+  "price": "80 €",
+  "price_en": "€80",
   "caps": {
    "x-framed-dragon": {
     "et": "Raamitud trükk",
@@ -398,12 +402,14 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "Silmatorkava tiivamustriga Eestis leiduv liblikas valiti 2021. aasta liblikaks. Hoolimata oma nimest ja välimusest on tegemist hämarikuliblikaga, seega pimeduses öösiti ei ole paljud ta tiibu kohanud. Need mainitud paradoksaalsused olid niivõrd köitvad, et inspireerisid mind jäädvustama teda öövalgusele omase hallskaala raames paberile. Peatumishetk tavaelus, uudses perspektiivis. Vaid oma vaatepunkti muutes võime avastada argielust imesid.",
-  "note_en": "A butterfly found in Estonia with a striking wing pattern was chosen as the 2021 Butterfly of the Year. Despite its name and appearance, it is a moth, so not many people have come across its wings in the dark at night. These paradoxes were so fascinating that they inspired me to capture it on paper in the grayscale frame typical of night light. A moment of pause in ordinary life, in a new perspective. Only by changing our perspective can we discover the wonders of everyday life.",
+  "note": "Silmatorkava tiivamustriga Eestis leiduv liblikas valiti 2021. aasta liblikaks. Hoolimata oma nimest ja välimusest on tegemist hämarikuliblikaga, seega pimeduses öösiti ei ole paljud ta tiibu kohanud. Need mainitud paradoksaalsused olid niivõrd köitvad, et inspireerisid mind jäädvustama teda öövalgusele omase hallskaala raames paberile. Peatumishetk tavaelus, uudses perspektiivis. Vaid oma vaatepunkti muutes võime avastada argielust imesid.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "A butterfly found in Estonia with a striking wing pattern was chosen as the 2021 Butterfly of the Year. Despite its name and appearance, it is a moth, so not many people have come across its wings in the dark at night. These paradoxes were so fascinating that they inspired me to capture it on paper in the grayscale frame typical of night light. A moment of pause in ordinary life, in a new perspective. Only by changing our perspective can we discover the wonders of everyday life.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t4",
   "imgs": [
    "harilik-paevakoer-1"
-  ]
+  ],
+  "price": "80 €",
+  "price_en": "€80"
  },
  {
   "id": "kuma",
@@ -421,13 +427,15 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "Ood merele. Maailm maailmas – maastikuvaade, mille pilvemustrist saab näha paralleeluniversumist piiluvaid loomakesi. Pilved ja vee sillerdus on lisatud kasutades monotüüpiat, seega on iga tõmmis tabatud hetk, mis peegeldab pilvede ainulaadsust ja kiiret liikumist, looduse pidevat muutumist.",
-  "note_en": "Ode to the sea. A world within a world – a landscape view in whose cloud pattern you can see little animals peeping in from a parallel universe. The clouds and the iridescence of the water are added using monotype, so each print is a captured moment that reflects the uniqueness and rapid movement of the clouds, the constant change of nature.",
+  "note": "Ood merele. Maailm maailmas – maastikuvaade, mille pilvemustrist saab näha paralleeluniversumist piiluvaid loomakesi. Pilved ja vee sillerdus on lisatud kasutades monotüüpiat, seega on iga tõmmis tabatud hetk, mis peegeldab pilvede ainulaadsust ja kiiret liikumist, looduse pidevat muutumist.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "Ode to the sea. A world within a world – a landscape view in whose cloud pattern you can see little animals peeping in from a parallel universe. The clouds and the iridescence of the water are added using monotype, so each print is a captured moment that reflects the uniqueness and rapid movement of the clouds, the constant change of nature.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t5",
   "imgs": [
    "kuma-1",
    "kuma-2"
-  ]
+  ],
+  "price": "70 €",
+  "price_en": "€70"
  },
  {
   "id": "unenagudes",
@@ -445,14 +453,16 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "Teos kujutab magavat kassipoega, kes on end kerra tõmmanud. Peened ja õrnad jooned loovad sooja ning pehme atmosfääri, mida silmitsedes oled osa igapäevaelu poeesiast. Idüll avaneb neile, kes võtavad hetke märkamiseks.",
-  "note_en": "The work depicts a sleeping kitten that has curled up. Fine and delicate lines create a warm and soft atmosphere; looking at it, you become part of the poetry of everyday life. An idyll opens up to those who take a moment to notice.",
+  "note": "Teos kujutab magavat kassipoega, kes on end kerra tõmmanud. Peened ja õrnad jooned loovad sooja ning pehme atmosfääri, mida silmitsedes oled osa igapäevaelu poeesiast. Idüll avaneb neile, kes võtavad hetke märkamiseks.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "The work depicts a sleeping kitten that has curled up. Fine and delicate lines create a warm and soft atmosphere; looking at it, you become part of the poetry of everyday life. An idyll opens up to those who take a moment to notice.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t6",
   "imgs": [
    "unenagudes-1",
    "x-framed-kitten",
    "x-table-kitten"
   ],
+  "price": "70 €",
+  "price_en": "€70",
   "caps": {
    "x-framed-kitten": {
     "et": "Raamitud trükk",
@@ -686,8 +696,8 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "See on esimene teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.",
-  "note_en": "This is the first work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
+  "note": "See on esimene teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.\n\nKogu seeria (I–V) koos: 250 €.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "This is the first work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.\n\nThe whole series (I–V) together: €250.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t1",
   "imgs": [
    "iirise-oitsemine-1",
@@ -699,6 +709,8 @@ var ITEMS = [
    "x-ex-knit",
    "x-ex-crowd"
   ],
+  "price": "60 €",
+  "price_en": "€60",
   "caps": {
    "x-proc-light": {
     "et": "Valguse peegeldus",
@@ -746,8 +758,8 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "See on teine teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.",
-  "note_en": "This is the second work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
+  "note": "See on teine teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.\n\nKogu seeria (I–V) koos: 250 €.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "This is the second work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.\n\nThe whole series (I–V) together: €250.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t2",
   "imgs": [
    "iirise-oitsemine-2",
@@ -759,6 +771,8 @@ var ITEMS = [
    "x-ex-knit",
    "x-ex-crowd"
   ],
+  "price": "60 €",
+  "price_en": "€60",
   "caps": {
    "x-proc-light": {
     "et": "Valguse peegeldus",
@@ -806,8 +820,8 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "See on kolmas teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.",
-  "note_en": "This is the third work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
+  "note": "See on kolmas teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.\n\nKogu seeria (I–V) koos: 250 €.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "This is the third work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.\n\nThe whole series (I–V) together: €250.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t3",
   "imgs": [
    "iirise-oitsemine-3",
@@ -819,6 +833,8 @@ var ITEMS = [
    "x-ex-knit",
    "x-ex-crowd"
   ],
+  "price": "60 €",
+  "price_en": "€60",
   "caps": {
    "x-proc-light": {
     "et": "Valguse peegeldus",
@@ -866,8 +882,8 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "See on neljas teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.",
-  "note_en": "This is the fourth work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
+  "note": "See on neljas teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.\n\nKogu seeria (I–V) koos: 250 €.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "This is the fourth work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.\n\nThe whole series (I–V) together: €250.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t4",
   "imgs": [
    "iirise-oitsemine-4",
@@ -879,6 +895,8 @@ var ITEMS = [
    "x-ex-knit",
    "x-ex-crowd"
   ],
+  "price": "60 €",
+  "price_en": "€60",
   "caps": {
    "x-proc-light": {
     "et": "Valguse peegeldus",
@@ -926,8 +944,8 @@ var ITEMS = [
   "avail": false,
   "ask": "Küsi selle trüki kohta",
   "ask_en": "Ask about this print",
-  "note": "See on viimane teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.",
-  "note_en": "This is the final work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.",
+  "note": "See on viimane teos sarjast „Iirise õitsemine“ (I–V), mis jäädvustab iirise lille elutsüklit.\n\nPiiratud väljaandega kuivnõela graafiline leht on tehtud taaskasutatud materjalile. Plaat – pehme plastik – on eksperimentaalne ja ebatraditsiooniline ning seetõttu ei võimalda luua palju tõmmiseid. Iga trükis on sama unikaalne ja õrn nagu lill ise.\n\nKogu seeria (I–V) koos: 250 €.\n\nTrükis tuleb raamimata. Raamitud variandid on olemas vaid mõne trüki puhul ja on kallimad (hind oleneb raamist) – kirjuta mulle ja saadan olemasolevatest pildid.\n\nEestisiseselt lisandub postikulu. Trüki saab ka kohapealt järele tulla (Kopli 25a, Tallinn), anna palun ette teada.",
+  "note_en": "This is the final work in the series “The Blooming of the Iris” (I–V), which captures the life cycle of the iris flower.\n\nThis limited-edition drypoint print is made on recycled material. The plate – soft plastic – is experimental and untraditional, and therefore does not allow many prints to be pulled. Each print is as unique and delicate as the flower itself.\n\nThe whole series (I–V) together: €250.\n\nThe print comes unframed. I have framed versions of only a few prints, and they cost more (the price depends on the frame) – write to me and I'll send you photos of the ones I have.\n\nPostage is added within Estonia. You can also pick the print up in person (Kopli 25a, Tallinn) – please let me know in advance.",
   "cls": "t5",
   "imgs": [
    "iirise-oitsemine-5",
@@ -939,6 +957,8 @@ var ITEMS = [
    "x-ex-knit",
    "x-ex-crowd"
   ],
+  "price": "60 €",
+  "price_en": "€60",
   "caps": {
    "x-proc-light": {
     "et": "Valguse peegeldus",
