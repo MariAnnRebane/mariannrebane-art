@@ -478,7 +478,7 @@ var ITEMS = [
   "id": "puudutus",
   "cat": "misc",
   "title": "Puudutus",
-  "title_en": "Touch",
+  "title_en": "Reaching",
   "medium": "Seinamaal, Paavli Illustration Street, Paavli 5, Tallinn",
   "medium_en": "Mural, Paavli Illustration Street, Paavli 5, Tallinn",
   "mshort": "Seinamaal",

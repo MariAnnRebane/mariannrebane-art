@@ -125,7 +125,7 @@ var T = {
       var list = ITEMS.filter(function (i) { return i.cat === page; });
       fill("grid", list); $("empty").hidden = list.length > 0;
       var wi = $("works-intro");
-      if (page === "prints") { wi.textContent = LANG === "et" ? "Kõik allolevad tööd on käsitsi tõmmatud ja käsitsi söövitatud ning trükiplaadid on valmistatud taaskasutatud materjalidest. Need on limiteeritud tiraažiga originaaltööd. Iga trükk on unikaalne ja võib tooni poolest erineda." : "All of the works below are hand-pulled and hand-etched, and the plates they are printed from are made from recycled materials. They are limited-edition originals. Each print is unique and may vary in tonality."; wi.hidden = false; } else { wi.hidden = true; }
+      if (page === "prints") { wi.textContent = LANG === "et" ? "Kõik allolevad tööd on käsitsi trükitud ja käsitsi graveeritud. Trükiplaadid on valmistatud taaskasutatud materjalidest. Need on limiteeritud tiraažiga originaaltööd. Iga trükk on unikaalne ja võib tooni poolest erineda." : "All of the works below are hand-pulled and hand-engraved, and the plates they are printed from are made from recycled materials. They are limited-edition originals. Each print is unique and may vary in tonality."; wi.hidden = false; } else { wi.hidden = true; }
       title = tr(page) + " – " + NAME;
     }
     if (page === "exhibitions") {
