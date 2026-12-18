@@ -597,6 +597,7 @@ main.out ~ .signup,main.out ~ footer{opacity:0}
     <section>
       <h1 data-i="nav_works"></h1>
       <div class="tabs" id="tabs"></div>
+      <p class="lead works-intro" id="works-intro" hidden></p>
       <div class="grid" id="grid"></div>
       <p class="note" id="empty" hidden data-i="empty"></p>
     </section>
@@ -764,7 +765,7 @@ var T = {
     hero_h:"An artist whose work breathes magic", hero_p:"Mari Ann Rebane is a painter and printmaker who creates dreamlike visions: landscapes and mystic scenes channelled from within. Intuition that is woven into colours.",
     comm_h:"Want me to make something for you?", comm_p:"Tell me about the place, the person or the feeling you have in mind, and we'll shape it together. I'm also open to collaborations and other kinds of commissions. Write to me and I'll send you an offer.", c1:"Landscapes", c2:"Portraits", c3:"Animal portraits", c4:"Wall murals", c5:"Drypoint prints", comm_btn:"Write to me", priv_h:"Privacy policy", priv_link:"Privacy policy", avail:"Availability", avail_yes:"Original available", avail_no:"Sold", ask:"Ask about this painting", ask_sold:"Ask about similar works", enq_subj:"Enquiry: ", sold:"Sold", mail_subj:"Commission / Originals", mail_body:"Hello Mari Ann!\n\nI'd like to ask about a commission, a collaboration or an original painting:\n\n", orig_h:"Originals for sale", orig_p:"All my original paintings are for sale. Write to me for more info.",
     enter:"Step inside", feat:"Selected paintings", all:"All works", more:"More works", st_h:"Meet the artist",
-    paintings:"Paintings", prints:"Prints", sketchbook:"Sketchbook", misc:"Misc", empty:"New work is on its way to this page.",
+    paintings:"Paintings", prints:"Printmaking", sketchbook:"Sketchbook", misc:"Misc", empty:"New work is on its way to this page.",
     medium:"Medium", size:"Size", price:"Price", year:"Year", note:"Write a few lines about this work: the story, the mood, how it was made.",
     solo:"Solo exhibitions", group:"Group exhibitions", projects:"Projects", member:"Associations",
     st1:"I’m Mari Ann Rebane, an artist who follows the voice of her heart. Even as a little girl I was always scribbling and drawing, and as I grew up, art became an important part of my life. I draw inspiration mainly from nature and my inner world. I also graduated with a bachelor’s degree in biology, which, funnily enough, gave me the final push to return to the art world completely.",
@@ -773,7 +774,7 @@ var T = {
     hero_h:"Kunstnik, kelle loomingust õhkub maagiat", hero_p:"Mari Ann Rebane on maali- ja trükikunstnik, kelle loomingut iseloomustavad unenäolised visuaalid, kanaldatud müstilised maastikud ja stseenid. Intuitsioon, mis on kootud värvide keelde.",
     comm_h:"Tellimustööd", comm_p:"Võtan vastu personaalseid tellimusi. Kirjelda mulle oma ideed ja arutame koos, kuidas see teoks teha. Olen avatud ka koostöödele ja muudele tellimustele. Kirjuta mulle soovist ja saadan sulle pakkumise.", c1:"Maastikud", c2:"Portreed", c3:"Loomaportreed", c4:"Seinamaalingud", c5:"Kuivnõelatrükid", comm_btn:"Kirjuta mulle", priv_h:"Privaatsuspoliitika", priv_link:"Privaatsuspoliitika", avail:"Saadavus", avail_yes:"Originaal on saadaval", avail_no:"Müüdud", ask:"Küsi selle maali kohta", ask_sold:"Küsi sarnaste tööde kohta", enq_subj:"Päring: ", sold:"Müüdud", mail_subj:"Tellimus / Originaalid", mail_body:"Tere, Mari Ann!\n\nSooviksin küsida tellimustöö, koostöö või originaalmaali kohta:\n\n", orig_h:"Originaalid on müügiks", orig_p:"Kõik originaalmaalid on müügiks. Kirjuta mulle, kui soovid rohkem teada.",
     enter:"Uuri lähemalt", feat:"Valitud maalid", all:"Kõik teosed", more:"Veel teoseid", st_h:"Kohtumine kunstnikuga",
-    paintings:"Maalid", prints:"Trükk", sketchbook:"Visandiraamat", misc:"Varia", empty:"Siia lisandub peagi uusi töid.",
+    paintings:"Maalid", prints:"Graafika", sketchbook:"Visandiraamat", misc:"Varia", empty:"Siia lisandub peagi uusi töid.",
     medium:"Tehnika", size:"Mõõdud", price:"Hind", year:"Aasta", note:"Kirjuta siia paar rida selle teose kohta.",
     solo:"Isikunäitused", group:"Ühisnäitused", projects:"Projektid", member:"Kuuluvus liitudesse",
     st1:"Olen Mari Ann Rebane. Kunstnik, kes sammub südamehääle juhatuse järgi. Juba väikse tüdrukutirtsuna olin alati midagi kritseldamas ja joonistamas ning suuremaks sirgudes sai kunstist minu elu tähtis osa. Inspiratsiooni ammutan eelkõige loodusest ja sisemaailmast, olen lõpetanud ka bakalaureuseõppe bioloogias, mis humoorikalt aga andis viimase tõuke täielikult kunstimaailma naasta.",
@@ -863,6 +864,8 @@ var T = {
       WORKS.forEach(function (c) { var a = el("a", "", tr(c)); a.href = "#" + c; if (c === page) a.setAttribute("aria-current", "page"); tabs.appendChild(a); });
       var list = ITEMS.filter(function (i) { return i.cat === page; });
       fill("grid", list); $("empty").hidden = list.length > 0;
+      var wi = $("works-intro");
+      if (page === "prints") { wi.textContent = LANG === "et" ? "Kõik allolevad tööd on käsitsi tõmmatud ja käsitsi söövitatud ning trükiplaadid on valmistatud taaskasutatud materjalidest. Need on limiteeritud tiraažiga originaaltööd. Iga trükk on unikaalne ja võib tooni poolest erineda." : "All of the works below are hand-pulled and hand-etched, and the plates they are printed from are made from recycled materials. They are limited-edition originals. Each print is unique and may vary in tonality."; wi.hidden = false; } else { wi.hidden = true; }
       title = tr(page) + " – " + NAME;
     }
     if (page === "exhibitions") {
